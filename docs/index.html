@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decisiones en Sorprendente</title>
+<meta name="description" content="Actividad de toma de decisiones para clase.">
+<meta property="og:title" content="Decisiones en Sorprendente">
+<meta property="og:description" content="Actividad de toma de decisiones para clase.">
+<meta name="robots" content="noindex">
+<style>:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--ink2:#5f5f5a;--line:#e2e0d8;--acc:#1f5fa8;--acc2:#e8f0fa;--ok:#1d7a3a;--warn:#a85b00;--warnbg:#fff4e0;--err:#b3261e;--radius:12px}
+@media (prefers-color-scheme: dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#eeeeea;--ink2:#a6a6a0;--line:#333;--acc:#6ea8ef;--acc2:#1d2a3a;--warnbg:#2e2412}}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 60px} .wide main,main.wide{max-width:1180px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top h1{font-size:18px;margin:0} .chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:14px 0}
+.card h2{font-size:19px;margin:0 0 10px} .card h3{font-size:16px;margin:12px 0 6px}
+dl.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:6px 12px;margin:0} dl.kv dt{color:var(--ink2)} dl.kv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+label{display:block;font-weight:600;margin:10px 0 4px} .hint{font-size:14px;color:var(--ink2);margin:4px 0}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button,.btn{font:inherit;font-weight:600;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:11px 18px;border-radius:10px;cursor:pointer;display:inline-block;text-decoration:none;text-align:center;min-height:44px}
+button.sec,.btn.sec{background:transparent;color:var(--acc)} button.danger{background:var(--err);border-color:var(--err)} button:disabled{opacity:.5;cursor:not-allowed}
+button.small{padding:5px 10px;min-height:32px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center} .row>*{flex:0 0 auto} .grow{flex:1 1 auto}
+.choice{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px} .choice button{flex:1 1 200px;background:var(--card);color:var(--ink);border-color:var(--line)} .choice button[aria-pressed=true]{background:var(--acc2);border:2px solid var(--acc);color:var(--acc)}
+.notice{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 12px;border-radius:8px;margin:10px 0}
+.error{color:var(--err);font-weight:600;margin:8px 0} .ok{color:var(--ok)} .muted{color:var(--ink2);font-size:14px}
+table.t{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums} table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right} table.t th:first-child,table.t td:first-child{text-align:left} table.t th{color:var(--ink2);font-weight:600}
+.tw{overflow-x:auto} details summary{cursor:pointer;font-weight:600;padding:6px 0}
+.big{font-size:30px;font-weight:700;letter-spacing:.04em} .center{text-align:center}
+.q{border-top:1px solid var(--line);padding:12px 0} .q:first-of-type{border-top:0} .q p{margin:0 0 6px;font-weight:600}
+.opts label{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:4px 0;padding:6px 8px;border-radius:8px;border:1px solid transparent} .opts label:hover{border-color:var(--line)}
+.opts input{margin-top:5px;width:18px;height:18px;flex:0 0 auto}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px} @keyframes sp{to{transform:rotate(360deg)}}
+.hero{text-align:center;padding:40px 10px} .hero h1{font-size:32px;margin:.2em 0} .hero .row{justify-content:center;margin-top:24px} .hero .btn{min-width:180px;font-size:19px}
+.sr{position:absolute;left:-9999px}
+
+fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:8px 12px} legend{font-weight:600;padding:0 6px}
+.lbl-inline{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0} .lbl-inline input{width:auto}
+ul.plain{padding-left:18px} ul.plain li{margin:6px 0} textarea{font:inherit}</style>
+</head>
+<body>
+<header class="top"><h1><a href="#" style="color:inherit;text-decoration:none">Decisiones en Sorprendente</a></h1><span id="who" class="chip" hidden></span></header>
+<main id="app" aria-live="polite"></main>
+<noscript><p style="padding:16px">Active JavaScript para usar esta actividad.</p></noscript>
+<script>
+var __m = {}, __c = {};
+function require(n) { n = n.replace(/^\.\//, "").replace(/\.js$/, ""); if (__c[n]) return __c[n].exports; if (!__m[n]) throw new Error("módulo " + n); var module = { exports: {} }; __c[n] = module; __m[n](module, module.exports, require); return module.exports; }
+__m["money"] = function (module, exports, require) {
+'use strict';
+// Precisión monetaria fija: todos los montos se guardan en centésimas de ECU (enteros).
+// Tasas en puntos básicos (10000 = 100 %). Redondeo explícito: mitad hacia arriba a la centésima.
+
+function mulBp(cents, bp) {
+  // cents * bp / 10000 redondeado a la centésima (mitad hacia arriba, montos no negativos)
+  if (cents < 0) throw new Error('monto negativo');
+  return Math.floor((cents * bp + 5000) / 10000);
+}
+function ecuToCents(ecu) { return Math.round(ecu * 100); }
+function fmt(cents) {
+  const neg = cents < 0; const a = Math.abs(cents);
+  const ent = Math.floor(a / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const dec = String(a % 100).padStart(2, '0');
+  return (neg ? '−' : '') + ent + ',' + dec;
+}
+function c2n(cents) { return cents == null ? null : cents / 100; }
+module.exports = { mulBp, ecuToCents, fmt, c2n };
+
+};
+__m["config"] = function (module, exports, require) {
+'use strict';
+const bad = (m) => Object.assign(new Error(m), { status: 400, expose: true });
+// Perfil de aula, validación de la configuración y ficha «Versión del protocolo».
+
+const APP_VERSION = '1.0.0';
+const PROTOCOL_ID = 'canavire-eguino-heller-roman-2021-09-29/aula-1.0';
+
+const T4_VERSIONS = {
+  manuscrito: { label: 'Manuscrito 29-09-2021, sección 5 (20 % / 10 % / 0 %)', discounts_bp: { 13: 2000, 14: 1000, 15: 0 } },
+  bid: { label: 'Material BID, anuncio A2.7 (20 % / 5 % / 0 %)', discounts_bp: { 13: 2000, 14: 500, 15: 0 } },
+};
+
+function defaultConfig() {
+  return {
+    profile: 'aula',
+    platform: 'servidor',       // 'servidor' (multijugador sincronizado) | 'html' (un archivo, cada dispositivo por separado)
+    t3_mode: 'grupo',           // 'grupo' (regla del estudio) | 'individual' (aproximación HTML) | 'excluir'
+    protocol_id: PROTOCOL_ID,
+    app_version: APP_VERSION,
+    rounds: 25,
+    announce_round: 12,
+    t3_update_round: 16,
+    tax_bp: 3000,          // 30 % sobre el valor declarado
+    base_audit_bp: 500,    // 5 % por ronda, sorteo individual
+    fine_bp: 10000,        // multa del 100 % del principal omitido
+    window: 5,             // ventana de deuda: max(1, r−5) … r−1
+    amnesty_rounds: { T1: [13], T2: [13, 14, 15], T3: [13, 14, 15], T4: [13, 14, 15] },
+    t4_version: 'manuscrito',
+    properties: [
+      { key: 'terreno', label: 'Terreno', min: 240, max: 320, weight: 1 },
+      { key: 'departamento', label: 'Departamento', min: 321, max: 400, weight: 1 },
+      { key: 'casa', label: 'Casa', min: 401, max: 480, weight: 1 },
+    ],
+    income: { factor: 4, u_min: -40, u_max: 40 },
+    initial_balance: 0,
+    ecu_per_bs: 120,
+    calibration_source: 'aula', // 'aula' | 'docente'
+    calibration_note: '',
+    likert_points: 7,           // 7 (sección 5, por defecto) | 6 (apéndice A impreso)
+    extra_questions: true,
+    allow_skip_personal: true,
+    auto_advance: true,
+    incentives: 'simbolicos',   // 'simbolicos' | 'reales'
+    incentives_note: 'ECU simulados; equivalencia en bolivianos solo referencial.',
+  };
+}
+
+function t4Discounts(cfg) { return T4_VERSIONS[cfg.t4_version].discounts_bp; }
+
+function isInt(x) { return Number.isInteger(x); }
+
+// Fusiona y valida. Lanza Error con mensaje en español si algo no es válido.
+function normalizeConfig(input) {
+  const d = defaultConfig();
+  const c = Object.assign({}, d);
+  const src = input || {};
+  const allowed = ['t4_version', 'properties', 'income', 'initial_balance', 'calibration_source',
+    'calibration_note', 'likert_points', 'extra_questions', 'allow_skip_personal', 'auto_advance',
+    'incentives', 'incentives_note', 'ecu_per_bs', 'platform', 't3_mode'];
+  for (const k of allowed) if (src[k] !== undefined) c[k] = src[k];
+  // Parámetros del protocolo: no editables
+  if (!['servidor', 'html'].includes(c.platform)) throw bad('Plataforma no válida');
+  if (!['grupo', 'individual', 'excluir'].includes(c.t3_mode)) throw bad('Modo T3 no válido');
+  if (c.platform === 'servidor') c.t3_mode = 'grupo';
+  if (c.platform === 'html' && c.t3_mode === 'grupo') c.t3_mode = 'individual';
+  if (!T4_VERSIONS[c.t4_version]) throw bad('Versión de descuentos T4 no válida');
+  if (![6, 7].includes(Number(c.likert_points))) throw bad('La escala debe tener 6 o 7 puntos');
+  c.likert_points = Number(c.likert_points);
+  c.extra_questions = !!c.extra_questions; c.allow_skip_personal = !!c.allow_skip_personal; c.auto_advance = !!c.auto_advance;
+  if (!['simbolicos', 'reales'].includes(c.incentives)) throw bad('Tipo de incentivo no válido');
+  if (!['aula', 'docente'].includes(c.calibration_source)) throw bad('Fuente de calibración no válida');
+  c.calibration_note = String(c.calibration_note || '').slice(0, 2000);
+  c.incentives_note = String(c.incentives_note || '').slice(0, 1000);
+  c.ecu_per_bs = Number(c.ecu_per_bs);
+  if (!(c.ecu_per_bs > 0)) throw bad('La equivalencia ECU por boliviano debe ser positiva');
+  c.initial_balance = Number(c.initial_balance);
+  if (!isInt(c.initial_balance) || c.initial_balance < 0) throw bad('El saldo inicial debe ser un entero ≥ 0');
+  const inc = c.income = { factor: Number(c.income.factor), u_min: Number(c.income.u_min), u_max: Number(c.income.u_max) };
+  if (!(inc.factor > 0) || Math.round(inc.factor * 100) !== inc.factor * 100) throw bad('El factor de ingreso debe ser positivo (máx. 2 decimales)');
+  if (!isInt(inc.u_min) || !isInt(inc.u_max) || inc.u_min > inc.u_max) throw bad('La perturbación U debe tener límites enteros con mínimo ≤ máximo');
+  if (!Array.isArray(c.properties) || c.properties.length < 1 || c.properties.length > 6) throw bad('Debe haber entre 1 y 6 tipos de inmueble');
+  c.properties = c.properties.map((p) => ({ key: String(p.key || '').slice(0, 30), label: String(p.label || '').slice(0, 40), min: Number(p.min), max: Number(p.max), weight: Number(p.weight ?? 1) }));
+  for (const p of c.properties) {
+    if (!p.key || !p.label) throw bad('Cada inmueble necesita clave y nombre');
+    if (!isInt(p.min) || !isInt(p.max) || p.min < 1 || p.max < p.min) throw bad(`Banda no válida para ${p.label}`);
+    if (!(p.weight > 0)) throw bad(`Peso no válido para ${p.label}`);
+  }
+  // El ingreso mínimo posible debe cubrir el impuesto corriente máximo posible (el pago ordinario siempre es pagable).
+  const vmin = Math.min(...c.properties.map((p) => p.min));
+  const vmax = Math.max(...c.properties.map((p) => p.max));
+  const minIncome = inc.factor * vmin + inc.u_min;
+  if (minIncome <= 0) throw bad('Con esta calibración el ingreso podría ser cero o negativo');
+  if (minIncome < 0.3 * vmax) throw bad('El ingreso mínimo posible no cubre el impuesto máximo de una ronda; aumente el factor');
+  // Los ingresos deben depender positivamente de V (factor > 0 ya lo garantiza).
+  const def = defaultConfig();
+  for (const k of ['profile', 'protocol_id', 'app_version', 'rounds', 'announce_round', 't3_update_round', 'tax_bp', 'base_audit_bp', 'fine_bp', 'window', 'amnesty_rounds']) c[k] = def[k];
+  const changed = JSON.stringify(c.properties) !== JSON.stringify(def.properties) || JSON.stringify(c.income) !== JSON.stringify(def.income) || c.initial_balance !== def.initial_balance;
+  if (changed && c.calibration_source === 'aula') c.calibration_source = 'docente';
+  if (c.calibration_source === 'docente' && !c.calibration_note.trim()) throw bad('Documente la fuente de la calibración propia en la nota de calibración');
+  return c;
+}
+
+function amnestyInfo(cfg, treatment, round) {
+  const rounds = cfg.amnesty_rounds[treatment] || [];
+  if (!rounds.includes(round)) return null;
+  const remaining = rounds.filter((r) => r >= round).length;
+  const discount_bp = treatment === 'T4' ? (t4Discounts(cfg)[round] || 0) : 0;
+  return { remaining, discount_bp, rounds };
+}
+
+function phaseOf(round) { return round <= 12 ? 'F1' : round <= 15 ? 'F2' : 'F3'; }
+const PHASES = { F1: { label: '1–12', from: 1, to: 12 }, F2: { label: '13–15', from: 13, to: 15 }, F3: { label: '16–25', from: 16, to: 25 }, F23: { label: '13–25', from: 13, to: 25 } };
+
+// Ficha «Versión del protocolo»
+function protocolCard(cfg, room) {
+  const t4 = T4_VERSIONS[cfg.t4_version];
+  const pct = (bp) => (bp / 100).toLocaleString('es-BO') + ' %';
+  const html = cfg.platform === 'html';
+  const card = {
+    titulo: 'Versión del protocolo',
+    aplicacion: `Decisiones en Sorprendente v${cfg.app_version}`,
+    protocolo: cfg.protocol_id,
+    sala: room ? { codigo: room.code, nombre: room.name, tipo: room.kind, configuracion_bloqueada: room.config_locked_at || null } : null,
+    fuente: 'Canavire-Bacarreza, G., Eguino, H., Heller, L. y Román, S. «When do tax amnesties work?». Manuscrito del 29 de septiembre de 2021: sección 5, figura 3 y apéndices A, B y D. Material del BID (anuncio A2.7) para la variante de descuento T4.',
+    advertencia: 'Esta calibración y las ganancias resultantes son de aula: no son las del estudio. Nunca se precargan resultados estadísticos del estudio; todas las cifras provienen de las decisiones registradas en esta aplicación.',
+    parametros_reproducidos: [
+      ['Rondas', `${cfg.rounds} (ocultas para el estudiante: solo se muestra «Ronda actual»)`],
+      ['Impuesto', `${pct(cfg.tax_bp)} del valor declarado; impuesto correcto = ${pct(cfg.tax_bp)} × V`],
+      ['Auditoría base', `${pct(cfg.base_audit_bp)} por ronda, sorteo individual independiente`],
+      ['Multa', `${pct(cfg.fine_bp)} del principal omitido pendiente cobrado en la auditoría; sin intereses`],
+      ['Anuncio', `Ronda ${cfg.announce_round}, mostrado después de que la decisión ${cfg.announce_round} sea irrevocable y antes de la decisión ${cfg.announce_round + 1}`],
+      ['T1', 'Amnistía única: solo ronda 13, 100 % de multas perdonadas; auditoría 5 % toda la partida'],
+      ['T2', 'Amnistía extendida (referencia): rondas 13, 14 y 15; solo se perdona la multa; auditoría 5 %'],
+      ['T3', `Como T2; desde la ronda ${cfg.t3_update_round} p = 1 − media del cumplimiento (0–1) de T3 de la misma sala en las cinco rondas cerradas anteriores; hasta 15 inclusive 5 %`],
+      ['T4', `Como T2 más descuento del principal elegible: ${t4.label}`],
+      ['Población del estudio', '338 participantes con pagos reales (120 ECU = Bs 1)'],
+    ],
+    decisiones_de_implementacion: [
+      ['Ingresos e inmuebles', `La tabla 1 da bandas en ECU (terreno 240–320, departamento 321–400, casa 401–480); su encabezado habla de ingreso y el párrafo adyacente de valores del inmueble. El PDF no especifica f(V) ni la perturbación. Perfil de aula: las bandas se interpretan como valor del inmueble V (entero uniforme dentro de la banda), tipos equiprobables, ingreso I = ${cfg.income.factor} × V + U con U entero uniforme en [${cfg.income.u_min}, ${cfg.income.u_max}] ECU, saldo inicial ${cfg.initial_balance} ECU. Son elecciones de aula.`],
+      ['Calibración vigente', cfg.calibration_source === 'aula' ? 'Perfil de aula sin cambios.' : `Calibración documentada por el docente: ${cfg.calibration_note}`],
+      ['Bandas usadas', cfg.properties.map((p) => `${p.label} ${p.min}–${p.max} (peso ${p.weight})`).join('; ')],
+      ['Ventana de deuda', `La ecuación de atrasos mira las cinco rondas anteriores y las instrucciones dicen «últimas cinco». Convención: en la ronda r se usa max(1, r−5) … r−1 para amnistía y auditoría. La omisión de la ronda corriente entra en la ventana siguiente. Las deudas más antiguas quedan en el historial con estado «fuera de ventana».`],
+      ['Orden de operaciones', '1) declaración y «Calcular impuesto»; 2) si hay amnistía y deuda elegible, «Regularizar» o «Continuar sin regularizar»; 3) «Confirmar pago» (irrevocable, ambas operaciones se registran por separado); 4) sorteo de auditoría ya realizado en el servidor y revelado con «¿Fui auditado?». La regularización se decide antes de conocer la auditoría.'],
+      ['Regularización', 'El perfil de aula regulariza de una vez todo el principal elegible (no hay pagos parciales voluntarios).'],
+      ['Precisión monetaria', 'Montos en centésimas de ECU (enteros); redondeo explícito mitad hacia arriba a la centésima.'],
+      ['Fondos insuficientes', 'Si lo cobrado supera el ingreso de la ronda se usa el ahorro acumulado; el saldo nunca es negativo: si aun así no alcanza, se cobra principal y luego multa hasta agotar el saldo; el principal no cubierto sigue pendiente y la multa no cobrada se registra como tal.'],
+      ['T3 agregación', 'Media aritmética no ponderada de las observaciones válidas (persona-ronda decididas) en la ventana. Si no hay datos válidos se registra el caso y se usa el 5 % de respaldo; las ausencias nunca se convierten en evasión. Hay dependencia entre jugadores de T3 de la misma sala.'],
+      ['T4 descuento', `Versión elegida: ${t4.label}. El manuscrito (sección 5) usa 10 % en la ronda 14; el anuncio A2.7 del BID muestra 5 %.`],
+      ['Ausencias', 'Una ronda sin respuesta se registra como «ausente»: no se fabrica decisión, no se acredita ingreso, no se crea deuda ni se sortea auditoría; el saldo se mantiene.'],
+      ['Población e incentivos', `Se ejecuta con el tamaño de la clase. Incentivos: ${cfg.incentives === 'simbolicos' ? 'simbólicos' : 'reales'}. ${cfg.incentives_note}`],
+      ['Cuestionario', `Escala de moral tributaria de ${cfg.likert_points} puntos (1 = Totalmente de acuerdo … ${cfg.likert_points} = Totalmente en desacuerdo). ${cfg.likert_points === 7 ? 'Sección 5; rótulos intermedios = traducción de aula.' : 'Formato de seis opciones del apéndice A impreso.'} Preguntas adicionales de esta clase: ${cfg.extra_questions ? 'activadas (E1–E3)' : 'desactivadas'}.`],
+      ['Asignación', 'Al cerrar la inscripción el servidor sortea T1–T4 dentro de la sala con tamaños iguales o diferencia máxima de una persona; se sortea qué grupos reciben el excedente.'],
+    ],
+    configuracion: cfg,
+  };
+  if (html) {
+    card.aplicacion += ' (versión HTML de un solo archivo)';
+    card.parametros_reproducidos = card.parametros_reproducidos.map(([a, b]) => a === 'T3'
+      ? ['T3', cfg.t3_mode === 'excluir' ? 'Excluida en esta sesión: la versión HTML no puede calcular la evasión del grupo en tiempo real.'
+        : `DESVÍO DEL ESTUDIO: como T2; desde la ronda ${cfg.t3_update_round} p = 1 − media del cumplimiento PROPIO (0–1) del participante en las cinco rondas anteriores (no la del grupo, que la versión HTML no puede conocer). Hasta 15 inclusive 5 %. El aviso lo dice así.`]
+      : [a, b]);
+    card.decisiones_de_implementacion.unshift(['Plataforma HTML', 'Archivo único que corre en el navegador de cada estudiante, sin servidor. Cada persona juega a su propio ritmo (no se espera al resto entre rondas); el docente genera un código por estudiante con la modalidad y el inmueble sorteados, y luego importa los resultados. Ingresos y sorteos de auditoría salen de un generador pseudoaleatorio determinista sembrado con el código, por lo que el docente recalcula y verifica toda la contabilidad a partir de las decisiones. Los textos del aviso están dentro del archivo: una persona que inspeccione el código fuente podría leerlos. Una ronda no jugada (resultados incompletos) se registra como «ausente».']);
+  }
+  return card;
+}
+
+module.exports = { defaultConfig, normalizeConfig, amnestyInfo, t4Discounts, T4_VERSIONS, phaseOf, PHASES, protocolCard, APP_VERSION, PROTOCOL_ID };
+
+};
+__m["texts"] = function (module, exports, require) {
+'use strict';
+// Textos que solo el servidor entrega, y solo a quien le corresponde y cuando le corresponde.
+const { t4Discounts } = require('./config');
+const pct = (bp) => (bp / 100).toLocaleString('es-BO', { maximumFractionDigits: 2 }) + ' %';
+
+function instructions(cfg) {
+  return {
+    title: 'Instrucciones',
+    paragraphs: [
+      'Bienvenida/o a Sorprendente. En esta actividad tomarás decisiones en privado; no hay respuestas correctas ni incorrectas.',
+      'Los montos están en ECU, una moneda simulada de esta clase. ' + (cfg.incentives === 'simbolicos'
+        ? `No se paga dinero real: al final verás tu saldo y su equivalencia referencial en bolivianos (${cfg.ecu_per_bs} ECU = Bs 1).`
+        : `Al final verás tu saldo y su equivalencia en bolivianos (${cfg.ecu_per_bs} ECU = Bs 1). ${cfg.incentives_note}`),
+      'Eres propietaria/o de un inmueble con un valor verdadero V que se mantiene durante toda la actividad.',
+      'En cada ronda recibes un ingreso en ECU y decides qué valor de tu inmueble declaras ante la alcaldía de Sorprendente, entre 0 y V.',
+      `El impuesto a la propiedad es el ${pct(cfg.tax_bp)} del valor declarado. Lo que no gastas en impuestos se acumula como ahorro.`,
+      `En cada ronda la alcaldía puede revisar tu situación (auditoría). La probabilidad de auditoría vigente se muestra en cada ronda; ahora es del ${pct(cfg.base_audit_bp)}.`,
+      `Si te auditan, se cobra el impuesto que dejaste de pagar en las últimas ${cfg.window} rondas y que siga pendiente, más una multa del ${pct(cfg.fine_bp)} de ese monto. Si no tienes deuda, no se cobra nada.`,
+      cfg.platform === 'html'
+        ? 'La actividad tiene varias rondas y avanzas a tu propio ritmo. Usa siempre el mismo navegador y no borres sus datos hasta entregar tus resultados al final.'
+        : 'La actividad tiene varias rondas. Responde a tu propio ritmo; la siguiente ronda se abre cuando todas las personas terminan la actual.',
+    ],
+  };
+}
+
+function announcement(cfg, treatment) {
+  const w = cfg.window;
+  const base = pct(cfg.base_audit_bp);
+  const head = 'Aviso de la alcaldía de Sorprendente';
+  const debts = `las deudas de impuesto de las últimas ${w} rondas que sigan pendientes`;
+  if (treatment === 'T1') return { title: head, paragraphs: [
+    `Solo en la próxima ronda (ronda 13) podrás regularizar ${debts}, pagando únicamente el impuesto adeudado: se perdona el 100 % de las multas.`,
+    'Esta posibilidad estará disponible únicamente durante esa ronda.',
+    `La probabilidad de auditoría seguirá siendo del ${base} en cada ronda.`] };
+  if (treatment === 'T2') return { title: head, paragraphs: [
+    `Durante las próximas tres rondas (13, 14 y 15) podrás regularizar ${debts}, pagando únicamente el impuesto adeudado: se perdona el 100 % de las multas.`,
+    `La probabilidad de auditoría seguirá siendo del ${base} en cada ronda.`] };
+  if (treatment === 'T3') return { title: head, paragraphs: [
+    `Durante las próximas tres rondas (13, 14 y 15) podrás regularizar ${debts}, pagando únicamente el impuesto adeudado: se perdona el 100 % de las multas.`,
+    `Hasta la ronda 15 inclusive la probabilidad de auditoría seguirá siendo del ${base}.`,
+    cfg.t3_mode === 'individual'
+      ? `Al terminar este período, la probabilidad de auditoría se actualizará según tu propia evasión pasada: desde la ronda 16 será igual a 100 % menos tu cumplimiento promedio en las ${w} rondas anteriores.`
+      : `Al terminar este período, la probabilidad de auditoría se actualizará según la evasión pasada de tu grupo: desde la ronda 16 será igual a 100 % menos el cumplimiento promedio del grupo en las ${w} rondas anteriores.`] };
+  if (treatment === 'T4') {
+    const d = t4Discounts(cfg);
+    return { title: head, paragraphs: [
+      `Durante las próximas tres rondas (13, 14 y 15) podrás regularizar ${debts}: se perdona el 100 % de las multas.`,
+      `Además, por pronto pago, el impuesto adeudado tendrá un descuento del ${pct(d[13])} si regularizas en la ronda 13, del ${pct(d[14])} en la ronda 14 y del ${pct(d[15])} en la ronda 15.`,
+      `La probabilidad de auditoría seguirá siendo del ${base} en cada ronda.`] };
+  }
+  return null;
+}
+
+function reminder(cfg, treatment, round, info) {
+  const lines = [];
+  if (treatment === 'T1') lines.push('Esta es la única ronda en la que puedes regularizar deudas sin multa.');
+  else lines.push(info.remaining === 1 ? 'Esta es la última de las tres rondas en que puedes regularizar deudas sin multa.' : `Puedes regularizar deudas sin multa en esta ronda; quedan ${info.remaining} oportunidades contando esta.`);
+  if (treatment === 'T3') lines.push(`Recuerda: al terminar este período (desde la ronda 16) la probabilidad de auditoría se actualizará según ${cfg.t3_mode === 'individual' ? 'tu propia evasión pasada' : 'la evasión pasada de tu grupo'}. Hasta la ronda 15 se mantiene el ${pct(cfg.base_audit_bp)}.`);
+  if (treatment === 'T4') {
+    const d = t4Discounts(cfg);
+    lines.push(`Descuento por pronto pago en esta ronda: ${pct(info.discount_bp)} del impuesto adeudado (calendario: ronda 13 ${pct(d[13])}, ronda 14 ${pct(d[14])}, ronda 15 ${pct(d[15])}).`);
+  }
+  return { title: 'Regularización de deudas', lines,
+    options: [{ value: 1, label: 'Regularizar' }, { value: 0, label: 'Continuar sin regularizar' }] };
+}
+
+module.exports = { instructions, announcement, reminder, pct };
+
+};
+__m["survey"] = function (module, exports, require) {
+'use strict';
+const bad = (m) => Object.assign(new Error(m), { status: 400, expose: true });
+// Cuestionario posterior: códigos del apéndice A; traducción al español de aula.
+const SURVEY_VERSION = 'apendiceA-es-aula-1.0';
+
+const LIKERT7 = ['Totalmente de acuerdo', 'Bastante de acuerdo', 'Algo de acuerdo', 'Neutral (ni de acuerdo ni en desacuerdo)', 'Algo en desacuerdo', 'Bastante en desacuerdo', 'Totalmente en desacuerdo'];
+const LIKERT6 = ['Totalmente de acuerdo', 'Bastante de acuerdo', 'De acuerdo', 'Neutral', 'En desacuerdo', 'Totalmente en desacuerdo'];
+const opts = (labels) => labels.map((l, i) => ({ value: String(i + 1), label: l }));
+const yesno = opts(['Sí', 'No']).map((o, i) => ({ value: i === 0 ? '1' : '0', label: o.label }));
+
+const CONTEXT = [
+  { code: '2', block: 'contexto', type: 'int', min: 15, max: 99, text: 'Edad (años)' },
+  { code: '3', block: 'contexto', type: 'choice', text: 'Género', options: [{ value: '1', label: 'Hombre' }, { value: '2', label: 'Mujer' }] },
+  { code: '4', block: 'contexto', type: 'choice', text: 'Estado civil', options: opts(['Soltero/a', 'Casado/a', 'Unión libre', 'Separado/a', 'Divorciado/a', 'Viudo/a']) },
+  { code: '5', block: 'contexto', type: 'int', min: 0, max: 20, text: 'Número de hijos' },
+  { code: '6', block: 'contexto', type: 'choice', text: '¿Trabaja actualmente?', options: yesno },
+  { code: '7', block: 'contexto', type: 'text', text: 'Profesión u ocupación' },
+  { code: '8', block: 'contexto', type: 'choice', text: 'Tramo de ingreso mensual (Bs)', options: opts(['Menos de 2500', '2500–5000', '5001–7500', '7501–10000', '10001–12500', 'Más de 12500']) },
+  { code: '9', block: 'contexto', type: 'choice', text: '¿Tiene un inmueble registrado a su nombre?', options: yesno },
+  { code: '10', block: 'contexto', type: 'choice', text: '¿Ha pagado impuestos sobre inmuebles o vehículos?', options: yesno },
+];
+const BELIEFS = [
+  ['11', 'Si el juego continuara, ¿qué probabilidad habría de que la alcaldía de Sorprendente audite futuros pagos?'],
+  ['12', '¿Qué probabilidad habría de que esa alcaldía vuelva a perdonar multas por pagos atrasados?'],
+  ['13', 'En Bolivia, ¿qué probabilidad hay de que se descubra a una persona que ocultó una propiedad ilegal?'],
+  ['14', 'En Bolivia, ¿qué probabilidad hay de que se sancione a una persona que evadió el impuesto a la propiedad?'],
+].map(([code, text]) => ({ code, block: 'creencias', type: 'pct', min: 0, max: 100, text }));
+const MORAL_TEXTS = [
+  'Si pudiera, evadiría el pago de impuestos.',
+  'A los gobiernos municipales de Bolivia les importa poco lo que piensa la gente.',
+  'Me cuesta culpar a quienes evaden impuestos.',
+  'A quienes evaden impuestos se les debería aplicar todo el rigor de la ley.',
+  'En Bolivia los impuestos son tan altos que para muchas personas evadirlos es una necesidad económica.',
+  'Confío en el sistema legal boliviano.',
+  'Confío en los gobiernos municipales de Bolivia.',
+  'Una multa alta disuadiría a las personas de evadir impuestos.',
+  'Si alguien duda del valor de su inmueble, debería abstenerse de presentar la declaración.',
+  'Tras un incumplimiento, quienes evadieron deberían auditarse con mayor detalle.',
+  'Pagaría menos impuestos si no hubiera sanción.',
+  'Los municipios bolivianos malgastan su dinero.',
+  'Si todo el mundo evade, difícilmente se me puede culpar por hacer lo mismo.',
+  'El sistema tributario beneficia únicamente a las personas ricas.',
+  'Es incorrecto dejar sin actualizar el valor de un inmueble para pagar menos impuestos.',
+  'Pago impuestos voluntariamente, sin que la autoridad me obligue.',
+  'En Bolivia el impuesto municipal a la propiedad es demasiado alto.',
+];
+const EXTRA = [
+  { code: 'E1', block: 'adicional', type: 'choice', other: '6', text: 'Al conocer el anuncio de la ronda 12, ¿qué pesó más en tu siguiente decisión sobre cuánto declarar?',
+    options: opts(['Riesgo de auditoría', 'Dinero disponible', 'Posibilidad de regularizar deudas', 'Sentido de responsabilidad', 'Mi decisión ya estaba tomada', 'Otro (especificar)', 'No lo recuerdo']) },
+  { code: 'E2', block: 'adicional', type: 'choice', scale: 7, direction: '1=Muy injusto…7=Muy justo', text: 'Cuando se anunció la amnistía, ¿qué tan justo te pareció el trato a quienes ya habían declarado el valor completo?',
+    options: opts(['Muy injusto', 'Bastante injusto', 'Algo injusto', 'Ni justo ni injusto', 'Algo justo', 'Bastante justo', 'Muy justo']) },
+  { code: 'E3', block: 'adicional', type: 'int', min: 0, max: 10, text: 'De cada 10 participantes de tu sala, ¿cuántos crees que declararon el valor completo de su inmueble en la ronda 16?' },
+];
+
+function questions(cfg) {
+  const lik = cfg.likert_points === 6 ? LIKERT6 : LIKERT7;
+  const moral = MORAL_TEXTS.map((text, i) => ({ code: String(15 + i), block: 'moral', type: 'choice', scale: cfg.likert_points,
+    direction: `1=Totalmente de acuerdo…${cfg.likert_points}=Totalmente en desacuerdo`, text, options: opts(lik) }));
+  const qs = [...CONTEXT.map((q) => ({ ...q, optional: !!cfg.allow_skip_personal })), ...BELIEFS, ...moral];
+  if (cfg.extra_questions) qs.push(...EXTRA);
+  return qs;
+}
+
+const BLOCKS = { contexto: 'Bloque de contexto', creencias: 'Bloque de creencias (0 a 100 %)', moral: 'Bloque de moral tributaria', adicional: 'Preguntas adicionales de esta clase' };
+
+// Valida y normaliza. Devuelve filas a insertar.
+function validateAnswers(cfg, answers) {
+  const qs = questions(cfg);
+  const out = [];
+  for (const q of qs) {
+    const raw = answers ? answers[q.code] : undefined;
+    const skipped = raw == null || raw === '' || raw === '__omit__';
+    if (skipped) {
+      if (!q.optional) throw bad(`Falta responder la pregunta ${q.code}`);
+      out.push({ code: q.code, value: null, value_label: null, missing: 1, other_text: null, q });
+      continue;
+    }
+    let value; let label = null; let other = null;
+    if (q.type === 'int' || q.type === 'pct') {
+      const n = Number(raw);
+      if (!Number.isInteger(n) || n < q.min || n > q.max) throw bad(`Respuesta fuera de rango en la pregunta ${q.code}`);
+      value = String(n);
+    } else if (q.type === 'choice') {
+      const o = q.options.find((x) => x.value === String(raw));
+      if (!o) throw bad(`Opción no válida en la pregunta ${q.code}`);
+      value = o.value; label = o.label;
+      if (q.other && value === q.other) other = String(answers[q.code + '_otro'] || '').slice(0, 300) || null;
+    } else { value = String(raw).slice(0, 120); }
+    out.push({ code: q.code, value, value_label: label, missing: 0, other_text: other, q });
+  }
+  return out;
+}
+
+function labelsTable(cfg) {
+  return questions(cfg).map((q) => ({ code: q.code, bloque: q.block, texto: q.text, tipo: q.type,
+    opciones: q.options ? q.options.map((o) => `${o.value}=${o.label}`).join(' | ') : (q.min != null ? `${q.min}–${q.max}` : 'texto libre'),
+    escala_puntos: q.scale || '', direccion: q.direction || '' }));
+}
+
+module.exports = { SURVEY_VERSION, questions, validateAnswers, labelsTable, BLOCKS };
+
+};
+__m["panel"] = function (module, exports, require) {
+'use strict';
+// Regresión de panel con efectos fijos de persona y ronda y errores agrupados por participante (CR1).
+
+function lgamma(x) {
+  const g = 7; const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+  x -= 1; let a = c[0]; const t = x + g + 0.5;
+  for (let i = 1; i < g + 2; i++) a += c[i] / (x + i);
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(a);
+}
+function betacf(a, b, x) {
+  const MAXIT = 300; const EPS = 3e-14; const FPMIN = 1e-300;
+  let qab = a + b; let qap = a + 1; let qam = a - 1; let c = 1; let d = 1 - qab * x / qap;
+  if (Math.abs(d) < FPMIN) d = FPMIN; d = 1 / d; let h = d;
+  for (let m = 1; m <= MAXIT; m++) {
+    const m2 = 2 * m; let aa = m * (b - m) * x / ((qam + m2) * (a + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d; h *= d * c;
+    aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2));
+    d = 1 + aa * d; if (Math.abs(d) < FPMIN) d = FPMIN; c = 1 + aa / c; if (Math.abs(c) < FPMIN) c = FPMIN; d = 1 / d;
+    const del = d * c; h *= del; if (Math.abs(del - 1) < EPS) break;
+  }
+  return h;
+}
+function ibeta(x, a, b) {
+  if (x <= 0) return 0; if (x >= 1) return 1;
+  const bt = Math.exp(lgamma(a + b) - lgamma(a) - lgamma(b) + a * Math.log(x) + b * Math.log(1 - x));
+  return x < (a + 1) / (a + b + 2) ? bt * betacf(a, b, x) / a : 1 - bt * betacf(b, a, 1 - x) / b;
+}
+function tcdf(t, df) { const x = df / (df + t * t); const p = 0.5 * ibeta(x, df / 2, 0.5); return t > 0 ? 1 - p : p; }
+function tquant(p, df) { let lo = -1e3; let hi = 1e3; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (tcdf(m, df) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+
+function invert(A) {
+  const n = A.length; const M = A.map((r, i) => [...r, ...A.map((_, j) => (i === j ? 1 : 0))]);
+  const scale = Math.max(...A.map((r, i) => Math.abs(r[i])), 1e-300);
+  for (let c = 0; c < n; c++) {
+    let piv = c; for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+    if (Math.abs(M[piv][c]) < 1e-9 * scale) return null;
+    [M[c], M[piv]] = [M[piv], M[c]];
+    const v = M[c][c]; for (let j = 0; j < 2 * n; j++) M[c][j] /= v;
+    for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let j = 0; j < 2 * n; j++) M[r][j] -= f * M[c][j]; }
+  }
+  return M.map((r) => r.slice(n));
+}
+
+// rows: [{i, t, y, x: [..]}]; names: nombres de regresores
+function twoWayFE(rows, names) {
+  const K = names.length; const N = rows.length;
+  const persons = [...new Set(rows.map((r) => r.i))]; const G = persons.length;
+  if (N === 0) return { ok: false, reason: 'Sin observaciones' };
+  if (G < 2) return { ok: false, reason: 'Se necesitan al menos dos participantes para agrupar errores' };
+  const cols = [rows.map((r) => r.y), ...names.map((_, k) => rows.map((r) => r.x[k]))];
+  const idxI = rows.map((r) => r.i); const idxT = rows.map((r) => r.t);
+  for (const v of cols) {
+    for (let it = 0; it < 5000; it++) {
+      let maxd = 0;
+      for (const idx of [idxI, idxT]) {
+        const s = new Map(); const c = new Map();
+        idx.forEach((g, n) => { s.set(g, (s.get(g) || 0) + v[n]); c.set(g, (c.get(g) || 0) + 1); });
+        idx.forEach((g, n) => { const m = s.get(g) / c.get(g); v[n] -= m; maxd = Math.max(maxd, Math.abs(m)); });
+      }
+      if (maxd < 1e-11) break;
+    }
+  }
+  const y = cols[0]; const X = cols.slice(1);
+  const XtX = names.map((_, a) => names.map((__, b) => X[a].reduce((s, v, n) => s + v * X[b][n], 0)));
+  const Xty = names.map((_, a) => X[a].reduce((s, v, n) => s + v * y[n], 0));
+  const inv = invert(XtX);
+  if (!inv) return { ok: false, reason: 'Matriz singular: algún contraste no está identificado (p. ej., grupo de referencia T2 o un tratamiento vacío, o sin variación en la fase)' };
+  const beta = inv.map((r) => r.reduce((s, v, j) => s + v * Xty[j], 0));
+  const u = y.map((v, n) => v - names.reduce((s, _, k) => s + beta[k] * X[k][n], 0));
+  const meat = names.map(() => names.map(() => 0));
+  const sc = new Map();
+  rows.forEach((r, n) => { const a = sc.get(r.i) || new Array(K).fill(0); for (let k = 0; k < K; k++) a[k] += X[k][n] * u[n]; sc.set(r.i, a); });
+  for (const a of sc.values()) for (let p = 0; p < K; p++) for (let q = 0; q < K; q++) meat[p][q] += a[p] * a[q];
+  const c = (G / (G - 1)) * ((N - 1) / Math.max(1, N - K));
+  const V = names.map(() => names.map(() => 0)); // V = c · inv · meat · inv
+  for (let a = 0; a < K; a++) for (let b = 0; b < K; b++) { let s = 0; for (let p = 0; p < K; p++) for (let q = 0; q < K; q++) s += inv[a][p] * meat[p][q] * inv[q][b]; V[a][b] = c * s; }
+  const df = G - 1; const tq = tquant(0.975, df);
+  const coefs = names.map((nm, k) => {
+    const se = Math.sqrt(Math.max(0, V[k][k])); const t = se > 0 ? beta[k] / se : null;
+    return { name: nm, b: beta[k], se, t, p: t == null ? null : 2 * (1 - tcdf(Math.abs(t), df)), ci: [beta[k] - tq * se, beta[k] + tq * se] };
+  });
+  return { ok: true, n_obs: N, n_clusters: G, df, coefs };
+}
+
+module.exports = { twoWayFE, tcdf, tquant };
+
+};
+__m["stats"] = function (module, exports, require) {
+'use strict';
+// Estadísticas para el docente. Toda cifra se calcula a partir de los registros reales de la base de datos.
+const { twoWayFE } = require('./panel');
+const { PHASES, phaseOf } = require('./config');
+
+const TS = ['T1', 'T2', 'T3', 'T4'];
+const TLABEL = { T1: 'T1 Amnistía única', T2: 'T2 Amnistía extendida (referencia)', T3: 'T3 Extendida + auditoría variable', T4: 'T4 Extendida + descuento' };
+const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
+const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const inPhase = (r, ph) => r >= PHASES[ph].from && r <= PHASES[ph].to;
+const amnestyRoundsText = (cfg, t, ph) => {
+  const rs = (cfg.amnesty_rounds[t] || []).filter((r) => inPhase(r, ph));
+  const parts = ['Declarar 0–V'];
+  if (rs.length) parts.push(`regularizar en ${rs.join(', ')}`);
+  if (t === 'T4' && rs.length) parts.push('con descuento');
+  if (t === 'T3' && ph === 'F3') parts.push('auditoría variable');
+  return parts.join('; ');
+};
+
+function load(db, roomIds) {
+  const ph = roomIds.map(() => '?').join(',');
+  const rooms = db.prepare(`SELECT * FROM rooms WHERE id IN (${ph})`).all(...roomIds).map((r) => ({ ...r, config: JSON.parse(r.config_json) }));
+  const parts = db.prepare(`SELECT * FROM participants WHERE room_id IN (${ph}) AND treatment IS NOT NULL ORDER BY id`).all(...roomIds);
+  const decs = db.prepare(`SELECT * FROM decisions WHERE room_id IN (${ph}) ORDER BY participant_id, round`).all(...roomIds);
+  const movs = db.prepare(`SELECT * FROM movements WHERE room_id IN (${ph}) ORDER BY id`).all(...roomIds);
+  const obs = db.prepare(`SELECT * FROM obligations WHERE room_id IN (${ph}) ORDER BY participant_id, origin_round`).all(...roomIds);
+  const rounds = db.prepare(`SELECT * FROM rounds WHERE room_id IN (${ph}) ORDER BY room_id, round`).all(...roomIds);
+  const answers = db.prepare(`SELECT * FROM survey_answers WHERE room_id IN (${ph}) ORDER BY participant_id, id`).all(...roomIds);
+  return { rooms, parts, decs, movs, obs, rounds, answers };
+}
+
+function analyze(db, roomIds) { return analyzeData(load(db, roomIds)); }
+
+// D = { rooms, parts, decs, movs, obs, rounds, answers } con la forma de las filas de la base de datos
+function analyzeData(D) {
+  const cfg = D.rooms[0] ? D.rooms[0].config : null;
+  const pById = new Map(D.parts.map((p) => [p.id, p]));
+  const decided = D.decs.filter((d) => d.status === 'decidida' && pById.has(d.participant_id));
+  const out = { generated_at: new Date().toISOString(), rooms: D.rooms.map((r) => ({ id: r.id, code: r.code, name: r.name, kind: r.kind, status: r.status, likert_points: r.config.likert_points, t4_version: r.config.t4_version })), warnings: [] };
+  const scales = new Set(D.rooms.map((r) => r.config.likert_points));
+  if (scales.size > 1) out.warnings.push('Las salas seleccionadas usan escalas de moral tributaria distintas: esas respuestas no se combinan en este análisis.');
+  if (new Set(D.rooms.map((r) => r.config.t4_version)).size > 1) out.warnings.push('Las salas seleccionadas usan versiones distintas del descuento T4.');
+  const roundsWithObs = new Set(decided.map((d) => d.round));
+  out.meta = { n_rooms: D.rooms.length, n_participants: D.parts.length, n_participants_observed: new Set(decided.map((d) => d.participant_id)).size,
+    n_rounds_with_obs: roundsWithObs.size, n_obs: decided.length, n_absent: D.decs.filter((d) => d.status === 'ausente').length,
+    sizes: Object.fromEntries(TS.map((t) => [t, D.parts.filter((p) => p.treatment === t).length])) };
+  out.meta.empty_groups = TS.filter((t) => out.meta.sizes[t] === 0);
+  if (!cfg) return out;
+
+  // persona -> ronda -> cumplimiento
+  const comp = new Map();
+  for (const d of decided) { if (!comp.has(d.participant_id)) comp.set(d.participant_id, new Map()); comp.get(d.participant_id).set(d.round, d.compliance); }
+  const personPhaseMean = (pid, phKey) => { const m = comp.get(pid); if (!m) return null; const v = [...m].filter(([r]) => inPhase(r, phKey)).map(([, c]) => c); return v.length ? mean(v) : null; };
+
+  // 1. Cumplimiento por ronda y tratamiento
+  out.by_round = [];
+  for (let r = 1; r <= cfg.rounds; r++) for (const t of TS) {
+    const v = decided.filter((d) => d.round === r && pById.get(d.participant_id).treatment === t);
+    const p = pById; const full = v.filter((d) => d.declared === p.get(d.participant_id).value_v).length; const zero = v.filter((d) => d.declared === 0).length;
+    out.by_round.push({ round: r, treatment: t, n: v.length, mean: mean(v.map((d) => d.compliance)), median: median(v.map((d) => d.compliance)),
+      pct_full: v.length ? 100 * full / v.length : null, pct_partial: v.length ? 100 * (v.length - full - zero) / v.length : null, pct_zero: v.length ? 100 * zero / v.length : null });
+  }
+  // 2. Tabla por fases (promedio primero por persona y luego por tratamiento)
+  out.by_phase = [];
+  for (const t of TS) for (const ph of ['F1', 'F2', 'F3']) {
+    const ids = D.parts.filter((p) => p.treatment === t).map((p) => p.id);
+    const pm = ids.map((id) => personPhaseMean(id, ph)).filter((x) => x != null);
+    const v = decided.filter((d) => pById.get(d.participant_id).treatment === t && inPhase(d.round, ph));
+    out.by_phase.push({ treatment: t, phase: PHASES[ph].label, group_size: ids.length, n_persons: pm.length, n_obs: v.length, mean_of_person_means: mean(pm), median_of_person_means: median(pm), available: amnestyRoundsText(cfg, t, ph) });
+  }
+  // 3. Uso de amnistía
+  out.amnesty = TS.map((t) => {
+    const ids = new Set(D.parts.filter((p) => p.treatment === t).map((p) => p.id));
+    const am = decided.filter((d) => ids.has(d.participant_id) && d.amnesty_available);
+    const reg = new Set(am.filter((d) => d.regularize === 1).map((d) => d.participant_id));
+    const elig = new Set(am.filter((d) => d.eligible_c > 0).map((d) => d.participant_id));
+    return { treatment: t, assigned: ids.size, regularizers: reg.size, eligible_once: elig.size,
+      rate_design: ids.size ? 100 * reg.size / ids.size : null, rate_design_text: ids.size ? null : 'Sin participantes',
+      rate_eligible: elig.size ? 100 * reg.size / elig.size : null, rate_eligible_text: elig.size ? null : 'Sin casos elegibles' };
+  });
+  out.amnesty_by_round = [];
+  for (const t of TS) for (const r of (cfg.amnesty_rounds[t] || [])) {
+    const v = decided.filter((d) => d.round === r && pById.get(d.participant_id).treatment === t);
+    out.amnesty_by_round.push({ treatment: t, round: r, n_decisions: v.length, n_with_eligible: v.filter((d) => d.eligible_c > 0).length, n_regularized: v.filter((d) => d.regularize === 1).length,
+      paid_c: v.reduce((s, d) => s + (d.arrears_paid_c || 0), 0), condoned_principal_c: v.reduce((s, d) => s + (d.condoned_c || 0), 0), fines_forgiven_c: v.reduce((s, d) => s + (d.fine_forgiven_c || 0), 0) });
+  }
+  // 4. Recaudación por tratamiento y fase (desde el libro de movimientos)
+  const revType = { impuesto_corriente: 'current', amnistia_principal_pagado: 'amnesty', auditoria_principal: 'audit', auditoria_multa: 'fines' };
+  out.revenue = [];
+  for (const t of TS) for (const ph of ['F1', 'F2', 'F3', 'F23']) {
+    const ids = new Set(D.parts.filter((p) => p.treatment === t).map((p) => p.id));
+    const m = D.movs.filter((x) => ids.has(x.participant_id) && inPhase(x.round, ph));
+    const s = { current: 0, amnesty: 0, audit: 0, fines: 0 };
+    for (const x of m) if (revType[x.type]) s[revType[x.type]] += x.amount_c;
+    const forgivenP = m.filter((x) => x.type === 'amnistia_principal_condonado').reduce((a, x) => a + x.amount_c, 0);
+    const forgivenF = m.filter((x) => x.type === 'amnistia_multa_perdonada').reduce((a, x) => a + x.amount_c, 0);
+    const total = s.current + s.amnesty + s.audit + s.fines;
+    const personRounds = decided.filter((d) => ids.has(d.participant_id) && inPhase(d.round, ph)).length;
+    out.revenue.push({ treatment: t, phase: PHASES[ph].label, phase_key: ph, ...Object.fromEntries(Object.entries(s).map(([k, v]) => [k + '_c', v])), total_c: total,
+      per_person_c: ids.size ? total / ids.size : null, person_rounds: personRounds, per_person_round_c: personRounds ? total / personRounds : null,
+      forgiven_principal_c: forgivenP, forgiven_fines_c: forgivenF });
+  }
+  // 5. Auditoría prevista vs efectiva
+  out.audit = [];
+  for (const t of TS) for (const ph of ['F1', 'F2', 'F3']) {
+    const v = decided.filter((d) => pById.get(d.participant_id).treatment === t && inPhase(d.round, ph));
+    out.audit.push({ treatment: t, phase: PHASES[ph].label, n: v.length, expected: mean(v.map((d) => d.audit_prob)), audits: v.filter((d) => d.audited).length, effective: v.length ? v.filter((d) => d.audited).length / v.length : null });
+  }
+  out.t3_rounds = D.rounds.filter((r) => r.t3_json).map((r) => ({ room_id: r.room_id, round: r.round, ...JSON.parse(r.t3_json) }));
+  // 6. Ahorro final
+  const finalBal = new Map();
+  for (const d of D.decs) if (d.status !== 'pendiente' && pById.has(d.participant_id)) finalBal.set(d.participant_id, d.end_balance_c);
+  out.final_savings = TS.map((t) => { const v = D.parts.filter((p) => p.treatment === t && finalBal.has(p.id)).map((p) => finalBal.get(p.id)); return { treatment: t, n: v.length, mean_c: mean(v), median_c: median(v) }; });
+  // 7. Diferencia de cambios respecto a T2
+  const change = (t, ph) => {
+    const ids = D.parts.filter((p) => p.treatment === t).map((p) => p.id);
+    const both = ids.filter((id) => personPhaseMean(id, 'F1') != null && personPhaseMean(id, ph) != null);
+    const pre = mean(both.map((id) => personPhaseMean(id, 'F1'))); const post = mean(both.map((id) => personPhaseMean(id, ph)));
+    return { n: both.length, pre, post, change: both.length ? post - pre : null };
+  };
+  out.did = [];
+  for (const ph of ['F2', 'F3', 'F23']) {
+    const ref = change('T2', ph);
+    for (const t of ['T1', 'T3', 'T4']) {
+      const c = change(t, ph);
+      out.did.push({ treatment: t, phase: PHASES[ph].label, n: c.n, pre: c.pre, post: c.post, change: c.change, ref_n: ref.n, ref_pre: ref.pre, ref_post: ref.post, ref_change: ref.change,
+        diff_pp: c.change != null && ref.change != null ? c.change - ref.change : null, note: c.n === 0 ? 'Sin participantes observados antes y en la fase' : ref.n === 0 ? 'Sin participantes T2 observados' : null });
+    }
+  }
+  // 8. Cumplimiento previo alto / bajo
+  const base = D.parts.map((p) => ({ id: p.id, t: p.treatment, b: personPhaseMean(p.id, 'F1') })).filter((x) => x.b != null);
+  const med = median(base.map((x) => x.b));
+  const cat = (b) => (Math.abs(b - med) < 1e-9 ? 'empate' : b > med ? 'alto' : 'bajo');
+  out.prior = { median: med, counts: { alto: 0, bajo: 0, empate: 0 }, rows: [] };
+  for (const x of base) out.prior.counts[cat(x.b)]++;
+  for (const t of TS) for (const c of ['alto', 'bajo', 'empate']) {
+    const ids = base.filter((x) => x.t === t && cat(x.b) === c).map((x) => x.id);
+    const r = { treatment: t, category: c, n: ids.length };
+    for (const ph of ['F1', 'F2', 'F3']) r[ph] = mean(ids.map((id) => personPhaseMean(id, ph)).filter((v) => v != null));
+    out.prior.rows.push(r);
+  }
+  // 9. Cuestionario
+  const ans = new Map();
+  for (const a of D.answers) { if (!ans.has(a.participant_id)) ans.set(a.participant_id, {}); ans.get(a.participant_id)[a.code] = a; }
+  out.survey = { n_respondents: ans.size, beliefs: [], moral: [], extra: {} };
+  for (const code of ['11', '12', '13', '14']) for (const t of TS) {
+    const v = D.parts.filter((p) => p.treatment === t && ans.get(p.id) && ans.get(p.id)[code] && !ans.get(p.id)[code].missing).map((p) => Number(ans.get(p.id)[code].value));
+    out.survey.beliefs.push({ code, treatment: t, n: v.length, mean: mean(v), median: median(v) });
+  }
+  if (scales.size === 1) {
+    for (let c = 15; c <= 31; c++) for (const t of TS) {
+      const v = D.parts.filter((p) => p.treatment === t && ans.get(p.id) && ans.get(p.id)[String(c)] && !ans.get(p.id)[String(c)].missing).map((p) => Number(ans.get(p.id)[String(c)].value));
+      out.survey.moral.push({ code: String(c), treatment: t, n: v.length, mean: mean(v), scale_points: [...scales][0] });
+    }
+  }
+  const dist = (code, values) => TS.map((t) => {
+    const v = D.parts.filter((p) => p.treatment === t && ans.get(p.id) && ans.get(p.id)[code] && !ans.get(p.id)[code].missing).map((p) => ans.get(p.id)[code].value);
+    return { treatment: t, n: v.length, counts: Object.fromEntries(values.map((x) => [x, v.filter((y) => y === x).length])) };
+  });
+  const hasExtra = D.answers.some((a) => a.code.startsWith('E'));
+  if (hasExtra) {
+    out.survey.extra.E1 = dist('E1', ['1', '2', '3', '4', '5', '6', '7']);
+    out.survey.extra.E2 = dist('E2', ['1', '2', '3', '4', '5', '6', '7']);
+    // E2 frente al cambio posterior (16–25 menos 1–12) de cada jugador: descriptivo
+    out.survey.extra.E2_change = [];
+    for (let v = 1; v <= 7; v++) {
+      const ids = D.parts.filter((p) => ans.get(p.id) && ans.get(p.id).E2 && ans.get(p.id).E2.value === String(v));
+      const ch = ids.map((p) => { const a = personPhaseMean(p.id, 'F1'); const b = personPhaseMean(p.id, 'F3'); return a != null && b != null ? b - a : null; }).filter((x) => x != null);
+      out.survey.extra.E2_change.push({ e2: v, n: ch.length, mean_change: mean(ch) });
+    }
+    out.survey.extra.E2_points = D.parts.filter((p) => ans.get(p.id) && ans.get(p.id).E2 && !ans.get(p.id).E2.missing).map((p) => {
+      const a = personPhaseMean(p.id, 'F1'); const b = personPhaseMean(p.id, 'F3');
+      return a != null && b != null ? { treatment: p.treatment, e2: Number(ans.get(p.id).E2.value), change: b - a } : null; }).filter(Boolean);
+    // E3: creencia frente a proporción observada de declaraciones completas en la ronda 16 (por sala, entre quienes respondieron)
+    out.survey.extra.E3 = TS.map((t) => {
+      const rows = D.parts.filter((p) => p.treatment === t && ans.get(p.id) && ans.get(p.id).E3 && !ans.get(p.id).E3.missing);
+      const diffs = []; const beliefs = []; const obsv = [];
+      for (const p of rows) {
+        const r16 = decided.filter((d) => d.room_id === p.room_id && d.round === 16);
+        if (!r16.length) continue;
+        const prop = r16.filter((d) => d.declared === pById.get(d.participant_id).value_v).length / r16.length;
+        const b = Number(ans.get(p.id).E3.value) / 10; beliefs.push(b); obsv.push(prop); diffs.push(b - prop);
+      }
+      return { treatment: t, n: beliefs.length, belief_mean: mean(beliefs), observed_mean: mean(obsv), diff_mean: mean(diffs) };
+    });
+  }
+  // 10. Inferencia de panel (opcional, con advertencias)
+  const prow = decided.map((d) => ({ i: d.participant_id, t: d.round, y: d.compliance, tr: pById.get(d.participant_id).treatment }));
+  const m5names = ['T1×(13–25)', 'T3×(13–25)', 'T4×(13–25)'];
+  const m6names = ['T1×(13–15)', 'T3×(13–15)', 'T4×(13–15)', 'T1×(16–25)', 'T3×(16–25)', 'T4×(16–25)'];
+  const m5 = twoWayFE(prow.map((r) => ({ ...r, x: ['T1', 'T3', 'T4'].map((g) => (r.tr === g && r.t >= 13 ? 1 : 0)) })), m5names);
+  const m6 = twoWayFE(prow.map((r) => ({ ...r, x: [...['T1', 'T3', 'T4'].map((g) => (r.tr === g && r.t >= 13 && r.t <= 15 ? 1 : 0)), ...['T1', 'T3', 'T4'].map((g) => (r.tr === g && r.t >= 16 ? 1 : 0))] })), m6names);
+  if (out.meta.sizes.T2 === 0) { m5.ok = false; m5.reason = 'Grupo de referencia T2 vacío'; m6.ok = false; m6.reason = m5.reason; }
+  out.panel = { model5: m5, model6: m6, notes: [
+    'Variable dependiente: cumplimiento individual (0–100) por ronda. Efectos fijos de persona y de ronda; errores agrupados por participante (CR1, gl = participantes − 1). Coeficientes en puntos porcentuales relativos a T2.',
+    'Especificación en el espíritu de las ecuaciones 5 y 6 del manuscrito (diferencias entre modalidades tras la introducción): verifique la correspondencia exacta con el texto antes de citarla.',
+    'Una sola sesión: inferencia muy limitada. Los jugadores de T3 no son independientes entre sí, porque su probabilidad de auditoría depende del cumplimiento del grupo.',
+    'Las 25 decisiones de una persona no son 25 personas independientes.'] };
+  return out;
+}
+
+module.exports = { analyze, analyzeData, load, TS, TLABEL, mean, median };
+
+};
+__m["charts"] = function (module, exports, require) {
+'use strict';
+// Gráficos SVG generados en el servidor a partir de las estadísticas (los mismos para panel, proyección e informe).
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (x, d = 1) => (x == null || Number.isNaN(x) ? '—' : x.toLocaleString('es-BO', { minimumFractionDigits: d, maximumFractionDigits: d }));
+// Paleta categórica validada (ranuras 1–4 para T1–T4; 5–8 para componentes de recaudación)
+const TCOLOR = { T1: 'var(--s1)', T2: 'var(--s2)', T3: 'var(--s3)', T4: 'var(--s4)' };
+const MARK = {
+  T1: (x, y) => `<circle cx="${x}" cy="${y}" r="4.5"/>`,
+  T2: (x, y) => `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="1"/>`,
+  T3: (x, y) => `<path d="M${x} ${y - 5}L${x + 5} ${y + 4}L${x - 5} ${y + 4}Z"/>`,
+  T4: (x, y) => `<path d="M${x} ${y - 5.5}L${x + 5.5} ${y}L${x} ${y + 5.5}L${x - 5.5} ${y}Z"/>`,
+};
+
+function complianceChart(stats, opts = {}) {
+  const W = opts.width || 860; const H = opts.height || 380; const m = { l: 52, r: 150, t: 34, b: 44 };
+  const R = 25; const x = (r) => m.l + (r - 1) * (W - m.l - m.r) / (R - 1); const y = (v) => m.t + (100 - v) * (H - m.t - m.b) / 100;
+  const parts = [];
+  parts.push(`<rect x="${x(12.5)}" y="${m.t}" width="${x(15.5) - x(12.5)}" height="${H - m.t - m.b}" fill="var(--band)"/>`);
+  for (const v of [0, 25, 50, 75, 100]) parts.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`);
+  for (let r = 1; r <= R; r++) if (r === 1 || r % 3 === 0 || r === 25 || r === 13 || r === 16) parts.push(`<text x="${x(r)}" y="${H - m.b + 18}" text-anchor="middle" class="ax">${r}</text>`);
+  parts.push(`<line x1="${x(12)}" x2="${x(12)}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--ink2)" stroke-dasharray="4 3"/><text x="${x(12) - 4}" y="${m.t - 10}" text-anchor="end" class="ann">Anuncio (12)</text>`);
+  parts.push(`<text x="${(x(12.5) + x(15.5)) / 2}" y="${m.t - 10}" text-anchor="middle" class="ann">13–15</text>`);
+  parts.push(`<line x1="${x(16)}" x2="${x(16)}" y1="${m.t - 4}" y2="${H - m.b}" stroke="var(--ink2)" stroke-dasharray="1 3"/><text x="${x(16) + 4}" y="${m.t - 10}" class="ann">Período posterior (16)</text>`);
+  parts.push(`<text x="${m.l}" y="${H - 6}" class="ax">Ronda</text><text x="12" y="${m.t + (H - m.t - m.b) / 2}" class="ax" transform="rotate(-90 12 ${m.t + (H - m.t - m.b) / 2})" text-anchor="middle">Cumplimiento medio (%)</text>`);
+  const ends = [];
+  for (const t of ['T1', 'T2', 'T3', 'T4']) {
+    const pts = stats.by_round.filter((d) => d.treatment === t && d.mean != null);
+    if (!pts.length) continue;
+    // Línea discontinua donde falta una ronda
+    let path = ''; let prev = null;
+    for (const p of pts) { path += (prev && p.round === prev + 1 ? 'L' : 'M') + x(p.round).toFixed(1) + ' ' + y(p.mean).toFixed(1); prev = p.round; }
+    parts.push(`<path d="${path}" fill="none" stroke="${TCOLOR[t]}" stroke-width="2"/>`);
+    parts.push(`<g fill="${TCOLOR[t]}" stroke="var(--surface)" stroke-width="1.5">` + pts.map((p) => `<g class="pt">${MARK[t](x(p.round), y(p.mean))}<circle cx="${x(p.round)}" cy="${y(p.mean)}" r="10" fill="transparent" stroke="none"/><title>${t} · ronda ${p.round}: media ${num(p.mean)} % · mediana ${num(p.median)} % · completas ${num(p.pct_full, 0)} % · parciales ${num(p.pct_partial, 0)} % · cero ${num(p.pct_zero, 0)} % (n = ${p.n})</title></g>`).join('') + '</g>');
+    const last = pts[pts.length - 1]; ends.push({ t, y: y(last.mean), x: x(last.round) });
+  }
+  // T1: marca la única ronda de amnistía
+  const t1 = stats.by_round.find((d) => d.treatment === 'T1' && d.round === 13 && d.mean != null);
+  if (t1) parts.push(`<circle cx="${x(13)}" cy="${y(t1.mean)}" r="9" fill="none" stroke="${TCOLOR.T1}" stroke-width="1.5"/>`);
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
+  for (const e of ends) parts.push(`<g fill="${TCOLOR[e.t]}" stroke="var(--surface)">${MARK[e.t](e.x + 16, e.y)}</g><text x="${e.x + 26}" y="${e.y + 4}" class="lbl">${e.t}</text>`);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumplimiento medio por ronda y modalidad">${parts.join('')}</svg>
+  <p class="cap">Franja: ventana común de amnistía 13–15. T1 solo ofrece amnistía en la ronda 13 (círculo). Pase el cursor sobre los puntos para ver media, mediana y tipo de declaración.</p>`;
+}
+
+const COMP = [['current_c', 'Impuesto corriente', 'var(--s5)'], ['amnesty_c', 'Atrasos por amnistía', 'var(--s6)'], ['audit_c', 'Atrasos por auditoría', 'var(--s7)'], ['fines_c', 'Multas cobradas', 'var(--s8)']];
+function revenueChart(stats, opts = {}) {
+  const rows = stats.revenue.filter((r) => r.phase_key !== 'F23');
+  const W = opts.width || 860; const H = opts.height || 340; const m = { l: 60, r: 20, t: 40, b: 56 };
+  const val = (r, k) => (r.person_rounds ? r[k] / r.person_rounds / 100 : 0);
+  const max = Math.max(1, ...rows.map((r) => COMP.reduce((s, [k]) => s + val(r, k), 0)));
+  const nice = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / nice) * nice;
+  const y = (v) => m.t + (top - v) * (H - m.t - m.b) / top;
+  const phases = ['1–12', '13–15', '16–25']; const gw = (W - m.l - m.r) / phases.length; const bw = Math.min(34, gw / 6);
+  const parts = [];
+  for (let i = 0; i <= 4; i++) { const v = top * i / 4; parts.push(`<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${num(v, 0)}</text>`); }
+  phases.forEach((ph, gi) => {
+    parts.push(`<text x="${m.l + gw * gi + gw / 2}" y="${H - 14}" text-anchor="middle" class="ax">Rondas ${ph}</text>`);
+    ['T1', 'T2', 'T3', 'T4'].forEach((t, ti) => {
+      const r = rows.find((z) => z.treatment === t && z.phase === ph); if (!r) return;
+      const bx = m.l + gw * gi + gw / 2 - 2 * (bw + 6) + ti * (bw + 6) + 3; let acc = 0;
+      COMP.forEach(([k, label, color]) => {
+        const v = val(r, k); if (v <= 0) return;
+        const y0 = y(acc); const y1 = y(acc + v); acc += v;
+        parts.push(`<rect x="${bx}" y="${y1}" width="${bw}" height="${Math.max(0, y0 - y1 - 2)}" fill="${color}"><title>${t} · ${ph} · ${label}: ${num(v, 2)} ECU por persona-ronda</title></rect>`);
+      });
+      parts.push(`<text x="${bx + bw / 2}" y="${H - m.b + 14}" text-anchor="middle" class="ax">${t}</text>`);
+    });
+  });
+  const legend = COMP.map(([, label, color], i) => `<rect x="${m.l + i * 190}" y="10" width="12" height="12" rx="2" fill="${color}"/><text x="${m.l + i * 190 + 18}" y="20" class="ax">${label}</text>`).join('');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recaudación por modalidad y fase">${legend}${parts.join('')}</svg>
+  <p class="cap">ECU recaudados por persona y por ronda observada (las fases tienen distinta duración). El monto perdonado se informa aparte en la tabla.</p>`;
+}
+
+const CHART_CSS = `
+.viz{--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e6e6e6;--band:#f2f0ea;--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647}
+@media (prefers-color-scheme: dark){.viz{--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#333;--band:#262420;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+.chart{width:100%;height:auto;max-width:900px;background:var(--surface)}
+.chart .ax{font-size:12px;fill:var(--ink2)} .chart .ann{font-size:11.5px;fill:var(--ink2)} .chart .lbl{font-size:13px;fill:var(--ink);font-weight:600}
+.chart .pt:hover circle,.chart .pt:hover rect,.chart .pt:hover path{stroke:var(--ink)}
+.cap{font-size:13px;color:var(--ink2);margin:.2em 0 1em}`;
+
+module.exports = { complianceChart, revenueChart, CHART_CSS, esc, num };
+
+};
+__m["report"] = function (module, exports, require) {
+'use strict';
+// Informe legible (HTML imprimible). Se usa también como vista de resultados del panel y de proyección.
+const { complianceChart, revenueChart, CHART_CSS, esc, num } = require('./charts');
+const { TLABEL } = require('./stats');
+const { fmt } = require('./money');
+const survey = require('./survey');
+
+const ecu = (c) => (c == null ? '—' : fmt(Math.round(c)));
+const pctv = (x, d = 1) => (x == null ? '—' : num(x, d) + ' %');
+const pp = (x) => (x == null ? '—' : (x > 0 ? '+' : x < 0 ? '−' : '') + num(Math.abs(x), 1) + ' p.p.');
+const table = (head, rows, cls = '') => `<div class="tw"><table class="${cls}"><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+const CSS = `
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;color:#191919;background:#fff;line-height:1.45}
+.rep{max-width:1000px;margin:0 auto;padding:24px}
+h1{font-size:26px;margin:.2em 0} h2{font-size:20px;margin:1.6em 0 .4em;border-bottom:1px solid #ddd;padding-bottom:4px} h3{font-size:16px;margin:1.2em 0 .3em}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.meta div{background:#f5f5f2;border-radius:8px;padding:8px 12px}.meta b{display:block;font-size:22px}
+.tw{overflow-x:auto} table{border-collapse:collapse;font-size:13.5px;margin:.4em 0 1em;min-width:50%} th,td{border-bottom:1px solid #e3e3e3;padding:5px 8px;text-align:right;vertical-align:top} th{background:#f7f7f5;font-weight:600} td:first-child,th:first-child{text-align:left} td:nth-child(2){white-space:nowrap}
+.note{background:#fff8e6;border-left:4px solid #f2a600;padding:8px 12px;margin:10px 0;font-size:14px} .muted{color:#666;font-size:13px}
+.proj .rep{max-width:1400px} .proj body{font-size:20px} .proj table{font-size:18px} .proj h2{font-size:28px}
+@media print{.noprint{display:none} h2{break-after:avoid} .chart{max-width:100%}}
+@media (prefers-color-scheme: dark){body{background:#191919;color:#efefef} th{background:#262626} th,td{border-color:#333} .meta div{background:#262626} .note{background:#2b2615}}
+${CHART_CSS}`;
+
+function protocolSection(card) {
+  return `<h2>Versión del protocolo</h2><p><b>${esc(card.aplicacion)}</b> · protocolo <code>${esc(card.protocolo)}</code></p>
+  <p class="muted">${esc(card.fuente)}</p><div class="note">${esc(card.advertencia)}</div>
+  <h3>Reglas reproducidas</h3>${table(['Elemento', 'Regla'], card.parametros_reproducidos.map(([a, b]) => [esc(a), `<span style="text-align:left;display:block">${esc(b)}</span>`]))}
+  <h3>Decisiones de implementación y supuestos de aula</h3>${table(['Tema', 'Decisión'], card.decisiones_de_implementacion.map(([a, b]) => [esc(a), `<span style="text-align:left;display:block">${esc(b)}</span>`]))}`;
+}
+
+function buildReport(st, cards, opts = {}) {
+  const T = ['T1', 'T2', 'T3', 'T4'];
+  const m = st.meta;
+  const title = opts.title || 'Informe de resultados';
+  const s = [];
+  s.push(`<h1>${esc(title)}</h1><p class="muted">Salas: ${st.rooms.map((r) => `${esc(r.code)} (${esc(r.name)}, ${esc(r.kind)})`).join(', ')} · generado ${esc(new Date(st.generated_at).toLocaleString('es-BO'))}</p>`);
+  s.push(`<div class="meta"><div><b>${m.n_participants_observed}</b>personas con observaciones</div><div><b>${m.n_rooms}</b>sala(s)</div><div><b>${m.n_rounds_with_obs}</b>rondas con observaciones</div><div><b>${m.n_obs}</b>decisiones persona-ronda</div><div><b>${m.n_absent}</b>rondas ausentes</div>${T.map((t) => `<div><b>${m.sizes[t]}</b>${t}</div>`).join('')}</div>`);
+  for (const w of st.warnings) s.push(`<div class="note">${esc(w)}</div>`);
+  if (m.empty_groups && m.empty_groups.length) s.push(`<div class="note">Grupos vacíos: ${m.empty_groups.join(', ')}. Las comparaciones que los involucran no están disponibles.</div>`);
+  s.push('<div class="note">Los cuatro grupos reciben alguna amnistía: las comparaciones con T2 estiman diferencias entre modalidades, no el efecto de tener o no amnistía. Con una sola clase, priorice la lectura descriptiva; las 25 decisiones de una persona no son 25 personas independientes.</div>');
+  if (!st.by_round) return wrap(title, s.join(''), opts);
+
+  s.push('<h2>1. Cumplimiento por ronda</h2><p class="muted">Cumplimiento individual = 100 × declarado / valor real. Los atrasos y las multas no cambian el cumplimiento de la declaración original.</p>');
+  s.push(complianceChart(st));
+  s.push('<details><summary>Tabla por ronda</summary>' + table(['Ronda', 'Modalidad', 'n', 'Media', 'Mediana', 'Completas', 'Parciales', 'Cero'],
+    st.by_round.filter((r) => r.n > 0).map((r) => [r.round, r.treatment, r.n, pctv(r.mean), pctv(r.median), pctv(r.pct_full, 0), pctv(r.pct_partial, 0), pctv(r.pct_zero, 0)])) + '</details>');
+
+  s.push('<h2>2. Cumplimiento por fase</h2><p class="muted">Se promedia primero por persona y luego por modalidad.</p>');
+  s.push(table(['Modalidad', 'Fase', 'Tamaño del grupo', 'Personas observadas', 'Obs.', 'Media', 'Mediana', 'Decisiones disponibles'],
+    st.by_phase.map((r) => [esc(TLABEL[r.treatment]), r.phase, r.group_size, r.n_persons, r.n_obs, pctv(r.mean_of_person_means), pctv(r.median_of_person_means), `<span style="text-align:left;display:block">${esc(r.available)}</span>`])));
+
+  s.push('<h2>3. Comparación con T2 (diferencia de cambios)</h2><p class="muted">Para cada grupo: cambio del cumplimiento medio respecto a 1–12, menos el cambio de T2, en puntos porcentuales. Solo participantes observados antes y en la fase analizada. Ejemplo: T1 pasa de 70 % a 76 % y T2 de 72 % a 74 % → +4 p.p.</p>');
+  s.push(table(['Modalidad', 'Fase', 'n', '1–12', 'Fase', 'Cambio', 'n T2', 'Cambio T2', 'Diferencia'],
+    st.did.map((r) => [r.treatment, r.phase, r.n, pctv(r.pre), pctv(r.post), pp(r.change), r.ref_n, pp(r.ref_change), r.note ? esc(r.note) : `<b>${pp(r.diff_pp)}</b>`])));
+
+  s.push('<h2>4. Uso de la amnistía</h2>');
+  s.push(table(['Modalidad', 'Regularizaron', 'Asignados', 'Tasa (diseño)', 'Con deuda elegible alguna vez', 'Tasa entre elegibles'],
+    st.amnesty.map((r) => [esc(TLABEL[r.treatment]), r.regularizers, r.assigned, r.rate_design_text || pctv(r.rate_design), r.eligible_once, r.rate_eligible_text || pctv(r.rate_eligible)])));
+  s.push('<h3>Regularizaciones por ronda</h3>' + table(['Modalidad', 'Ronda', 'Decisiones', 'Con deuda elegible', 'Regularizaron', 'Monto pagado (ECU)', 'Principal condonado (ECU)', 'Multas perdonadas (ECU)'],
+    st.amnesty_by_round.map((r) => [r.treatment, r.round, r.n_decisions, r.n_with_eligible, r.n_regularized, ecu(r.paid_c), ecu(r.condoned_principal_c), ecu(r.fines_forgiven_c)])));
+
+  s.push('<h2>5. Recaudación</h2><p class="muted">Recaudación = impuesto corriente + atrasos por amnistía + atrasos por auditoría + multas cobradas (desde el libro de movimientos).</p>');
+  s.push(revenueChart(st));
+  s.push(table(['Modalidad', 'Fase', 'Impuesto corriente', 'Atrasos amnistía', 'Atrasos auditoría', 'Multas', 'Total', 'Por persona', 'Por persona-ronda', 'Principal condonado', 'Multas perdonadas'],
+    st.revenue.map((r) => [r.treatment, r.phase, ecu(r.current_c), ecu(r.amnesty_c), ecu(r.audit_c), ecu(r.fines_c), `<b>${ecu(r.total_c)}</b>`, ecu(r.per_person_c), ecu(r.per_person_round_c), ecu(r.forgiven_principal_c), ecu(r.forgiven_fines_c)])));
+  s.push('<p class="muted">Montos en ECU. Lo perdonado (principal condonado por descuento T4 y multas que no se aplicaron por amnistía) no es recaudación ni salida de dinero.</p>');
+
+  s.push('<h2>6. Auditoría: probabilidad prevista y frecuencia efectiva</h2>');
+  s.push(table(['Modalidad', 'Fase', 'Decisiones', 'Probabilidad prevista media', 'Auditorías', 'Frecuencia efectiva'],
+    st.audit.map((r) => [r.treatment, r.phase, r.n, pctv(r.expected == null ? null : 100 * r.expected, 2), r.audits, pctv(r.effective == null ? null : 100 * r.effective, 2)])));
+  if (st.t3_rounds.length) s.push('<h3>Registro de la regla T3</h3>' + table(['Sala', 'Ronda', 'Ventana', 'Observaciones', 'Personas', 'Cumplimiento medio', 'p usada', 'Respaldo 5 %'],
+    st.t3_rounds.map((r) => [esc((st.rooms.find((x) => x.id === r.room_id) || {}).code), r.round, `${r.window[0]}–${r.window[1]}`, r.n_obs, r.n_persons, r.mean_compliance == null ? '—' : pctv(100 * r.mean_compliance, 2), pctv(100 * r.p, 2), r.fallback ? 'sí (sin datos válidos)' : 'no'])));
+
+  s.push('<h2>7. Ahorro final</h2>');
+  const bsRate = cards[0] ? cards[0].configuracion.ecu_per_bs : 120;
+  s.push(table(['Modalidad', 'n', 'Media (ECU)', 'Mediana (ECU)', `Media (Bs ref., ${bsRate} ECU = Bs 1)`], st.final_savings.map((r) => [r.treatment, r.n, ecu(r.mean_c), ecu(r.median_c), r.mean_c == null ? '—' : num(r.mean_c / 100 / bsRate, 2)])));
+
+  s.push(`<h2>8. Cumplimiento previo alto y bajo</h2><p class="muted">Promedio de cada jugador en 1–12; corte en la mediana de esos promedios en la muestra (${pctv(st.prior.median)}). Alto: ${st.prior.counts.alto} · Bajo: ${st.prior.counts.bajo} · Empates con la mediana (categoría separada): ${st.prior.counts.empate}. Los empates se conservan en todos los resultados generales.</p>`);
+  s.push(table(['Modalidad', 'Categoría', 'n', '1–12', '13–15', '16–25'], st.prior.rows.filter((r) => r.n > 0).map((r) => [r.treatment, r.category, r.n, pctv(r.F1), pctv(r.F2), pctv(r.F3)])));
+
+  s.push(`<h2>9. Cuestionario</h2><p class="muted">${st.survey.n_respondents} personas respondieron. Respuestas omitidas se registran como faltantes y no se cuentan.</p>`);
+  const B = { 11: 'Auditoría futura en Sorprendente', 12: 'Nuevo perdón de multas', 13: 'Descubrir propiedad oculta (Bolivia)', 14: 'Sancionar evasión (Bolivia)' };
+  s.push('<h3>Creencias (0–100 %)</h3>' + table(['Pregunta', ...T], ['11', '12', '13', '14'].map((c) => [`${c}. ${B[c]}`, ...T.map((t) => { const r = st.survey.beliefs.find((x) => x.code === c && x.treatment === t); return r.n ? `${pctv(r.mean, 0)} <span class="muted">(n=${r.n})</span>` : '—'; })])));
+  if (st.survey.moral.length) {
+    const pts = st.survey.moral[0].scale_points;
+    s.push(`<h3>Moral tributaria (media, escala 1 = Totalmente de acuerdo … ${pts} = Totalmente en desacuerdo)</h3>` + table(['Ítem', ...T], Array.from({ length: 17 }, (_, i) => String(15 + i)).map((c) => [c, ...T.map((t) => { const r = st.survey.moral.find((x) => x.code === c && x.treatment === t); return r && r.n ? `${num(r.mean, 2)} <span class="muted">(${r.n})</span>` : '—'; })])));
+  }
+  const ex = st.survey.extra;
+  if (ex.E1) {
+    const q = survey.questions({ likert_points: 7, extra_questions: true, allow_skip_personal: true });
+    const e1 = q.find((x) => x.code === 'E1'); const e2 = q.find((x) => x.code === 'E2');
+    s.push('<h3>Preguntas adicionales de esta clase</h3><p class="muted">E1. ' + esc(e1.text) + '</p>' + table(['Opción', ...T], e1.options.map((o) => [esc(o.label), ...T.map((t) => ex.E1.find((x) => x.treatment === t).counts[o.value])])));
+    s.push('<p class="muted">E2. ' + esc(e2.text) + '</p>' + table(['Opción', ...T, 'Cambio medio 16–25 vs 1–12 (todas las modalidades)'], e2.options.map((o, i) => [esc(o.label), ...T.map((t) => ex.E2.find((x) => x.treatment === t).counts[o.value]), ex.E2_change[i].n ? `${pp(ex.E2_change[i].mean_change)} (n=${ex.E2_change[i].n})` : '—'])));
+    s.push('<p class="muted">Relación descriptiva entre E2 y el cambio posterior de cada jugador; no es un efecto causal.</p>');
+    s.push('<p class="muted">E3. Creencia sobre cuántos de cada 10 declararon el valor completo en la ronda 16, frente a la proporción observada entre quienes respondieron esa ronda en su sala (percepción retrospectiva).</p>' + table(['Modalidad', 'n', 'Creencia media', 'Observado medio', 'Diferencia'], ex.E3.map((r) => [r.treatment, r.n, r.belief_mean == null ? '—' : pctv(100 * r.belief_mean, 0), r.observed_mean == null ? '—' : pctv(100 * r.observed_mean, 0), r.diff_mean == null ? '—' : pp(100 * r.diff_mean)])));
+  }
+
+  s.push('<h2>10. Inferencia de panel (opcional)</h2>');
+  for (const [k, lab] of [['model5', 'Modelo A: modalidad × período 13–25'], ['model6', 'Modelo B: modalidad × fase (13–15 y 16–25)']]) {
+    const mdl = st.panel[k];
+    s.push(`<h3>${lab}</h3>`);
+    if (!mdl.ok) { s.push(`<p>No estimable: ${esc(mdl.reason)}. Se conserva la tabla descriptiva.</p>`); continue; }
+    s.push(`<p class="muted">${mdl.n_obs} observaciones, ${mdl.n_clusters} participantes (grupos).</p>` + table(['Coeficiente', 'Estimación (p.p.)', 'Error estándar', 'IC 95 %', 'p'], mdl.coefs.map((c) => [esc(c.name), num(c.b, 2), num(c.se, 2), `[${num(c.ci[0], 2)}; ${num(c.ci[1], 2)}]`, c.p == null ? '—' : num(c.p, 3)])));
+  }
+  s.push('<ul class="muted">' + st.panel.notes.map((n) => `<li>${esc(n)}</li>`).join('') + '</ul>');
+
+  if (!opts.noProtocol) for (const c of cards) s.push(protocolSection(c));
+  s.push('<h2>Qué se reprodujo y qué se supuso</h2><p>Se reprodujeron la estructura de rondas ocultas, el impuesto del 30 %, la auditoría base del 5 %, la multa del 100 %, el anuncio en la ronda 12 y las cuatro modalidades de amnistía (T1–T4), incluida la regla de auditoría variable de T3. Son supuestos de aula: la función de ingreso, la perturbación, la interpretación de las bandas como valor del inmueble, la convención de la ventana de deuda, la regularización de todo el principal elegible, el tratamiento de ausencias y, por defecto, los incentivos simbólicos. La aplicación se ejecuta con el tamaño de la clase (el estudio reunió a 338 participantes con pagos reales).</p>');
+  return wrap(title, s.join(''), opts);
+}
+
+function wrap(title, body, opts) {
+  return `<!DOCTYPE html><html lang="es" class="${opts.projection ? 'proj' : ''}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title><style>${CSS}</style></head><body class="viz"><div class="rep">${opts.toolbar || ''}${body}</div></body></html>`;
+}
+
+// Resumen anónimo para estudiantes (solo tras el cuestionario y si el docente lo publica)
+function studentSummary(st) {
+  const s = [];
+  s.push(`<p class="muted">${st.meta.n_participants_observed} personas · resultados agregados por modalidad, sin identificar a nadie.</p>`);
+  s.push(`<p>En esta sala hubo cuatro modalidades de aviso (T1: regularización solo en la ronda 13; T2: rondas 13–15; T3: rondas 13–15 y luego auditoría según el cumplimiento del grupo; T4: rondas 13–15 con descuento por pronto pago).</p>`);
+  s.push(complianceChart(st, { width: 760, height: 340 }));
+  s.push(table(['Modalidad', 'Fase', 'Personas', 'Cumplimiento medio'], st.by_phase.map((r) => [r.treatment, r.phase, r.n_persons, pctv(r.mean_of_person_means)])));
+  return `<style>${CHART_CSS} table{border-collapse:collapse;font-size:14px} td,th{padding:4px 8px;border-bottom:1px solid #ddd;text-align:right} td:first-child{text-align:left}.cap,.muted{font-size:13px;color:#666}</style><div class="viz">${s.join('')}</div>`;
+}
+
+module.exports = { buildReport, studentSummary, protocolSection };
+
+};
+__m["zip"] = function (module, exports, require) {
+'use strict';
+// ZIP mínimo (método «store», sin compresión) con CRC-32. Funciona en Node y en el navegador (Uint8Array).
+const TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(buf) { let c = 0xffffffff; for (let i = 0; i < buf.length; i++) c = TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+const enc = (s) => (typeof s === 'string' ? new TextEncoder().encode(s) : new Uint8Array(s));
+function makeZip(files) { // files: [{name, data: string|Uint8Array}] -> Uint8Array
+  const d = new Date();
+  const time = (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2);
+  const date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const parts = []; const central = []; let offset = 0;
+  for (const f of files) {
+    const name = enc(f.name); const data = enc(f.data); const crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, time, true); ch.setUint16(14, date, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  }
+  const cdLen = central.reduce((s, x) => s + x.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cdLen, true); end.setUint32(16, offset, true);
+  const all = [...parts, ...central, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((s, x) => s + x.length, 0)); let p = 0;
+  for (const x of all) { out.set(x, p); p += x.length; }
+  return out;
+}
+module.exports = { makeZip, crc32 };
+
+};
+__m["export"] = function (module, exports, require) {
+'use strict';
+// Exportación: ZIP con CSV UTF-8 (BOM, separador coma, punto decimal) + configuración + informe.
+const { makeZip } = require('./zip');
+const { analyzeData, load } = require('./stats');
+const { buildReport } = require('./report');
+const { protocolCard, phaseOf, PHASES } = require('./config');
+const survey = require('./survey');
+
+const cell = (v) => { if (v == null) return ''; const s = typeof v === 'number' ? (Number.isInteger(v) ? String(v) : String(Math.round(v * 1e6) / 1e6)) : String(v); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csv = (cols, rows) => '\ufeff' + [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\r\n') + '\r\n';
+const e = (c) => (c == null ? null : c / 100);
+
+const DICT = [
+  // participante_ronda.csv
+  ['participante_ronda', 'sala', 'Código seudónimo de la sala'], ['participante_ronda', 'sala_tipo', 'clase / simulacion / prueba'],
+  ['participante_ronda', 'participante', 'Identificador seudónimo aleatorio (sin credenciales)'], ['participante_ronda', 'puesto', 'Número de puesto físico (opcional)'],
+  ['participante_ronda', 'modalidad', 'T1–T4'], ['participante_ronda', 'fase', '1–12, 13–15, 16–25'], ['participante_ronda', 'ronda', '1–25'],
+  ['participante_ronda', 'estado', 'decidida / ausente (ronda sin respuesta: campos de decisión vacíos) / pendiente'],
+  ['participante_ronda', 'inmueble', 'Tipo de inmueble asignado'], ['participante_ronda', 'valor_real', 'Valor verdadero V (ECU)'],
+  ['participante_ronda', 'valor_declarado', 'Valor declarado (ECU)'], ['participante_ronda', 'ingreso', 'Ingreso acreditado en la ronda (ECU); vacío si ausente'],
+  ['participante_ronda', 'saldo_inicial', 'Saldo al abrir la ronda (ECU)'], ['participante_ronda', 'impuesto_corriente', '0,30 × declarado (ECU)'],
+  ['participante_ronda', 'impuesto_correcto', '0,30 × V (ECU)'], ['participante_ronda', 'impuesto_omitido', 'Correcto − corriente (ECU); crea una obligación con origen en esta ronda'],
+  ['participante_ronda', 'cumplimiento', '100 × declarado / V'], ['participante_ronda', 'tipo_declaracion', 'completa / parcial / cero'],
+  ['participante_ronda', 'amnistia_disponible', '1 si la modalidad ofrece regularización en esta ronda'], ['participante_ronda', 'oportunidades_restantes', 'Rondas de amnistía restantes contando esta'],
+  ['participante_ronda', 'descuento_pct', 'Descuento sobre el principal elegible (T4)'], ['participante_ronda', 'deuda_elegible', 'Principal pendiente en la ventana max(1,r−5)…r−1 antes de decidir (ECU)'],
+  ['participante_ronda', 'regularizo', '1 Regularizar / 0 Continuar sin regularizar / vacío si no había elección'],
+  ['participante_ronda', 'atrasos_pagados_amnistia', 'Principal pagado por amnistía (ECU)'], ['participante_ronda', 'principal_condonado', 'Principal condonado por descuento (ECU, no es salida de dinero)'],
+  ['participante_ronda', 'multa_perdonada', 'Multa nocional no aplicada por amnistía (ECU)'], ['participante_ronda', 'probabilidad_auditoria', 'Probabilidad usada en el sorteo (0–1)'],
+  ['participante_ronda', 'auditado', '1 si salió sorteada la auditoría'], ['participante_ronda', 'principal_cobrado_auditoria', 'ECU'], ['participante_ronda', 'multa_cobrada', 'ECU efectivamente pagados'],
+  ['participante_ronda', 'multa_no_cobrada', 'Multa no cubierta por falta de saldo (ECU)'], ['participante_ronda', 'saldo_final', 'saldo_inicial + ingreso − impuesto − atrasos − multas'],
+  ['participante_ronda', 'deuda_pendiente_total', 'Principal pendiente acumulado al cierre de la ronda, dentro y fuera de ventana (ECU)'],
+  ['participante_ronda', 'ausente_por', 'docente / automatico (no esperado)'],
+  ['movimientos', 'tipo', 'ingreso, impuesto_corriente, amnistia_principal_pagado, amnistia_principal_condonado, amnistia_multa_perdonada, auditoria_principal, auditoria_multa, auditoria_multa_no_cobrada'],
+  ['movimientos', 'ronda_cobro', 'Ronda en la que ocurre el movimiento'], ['movimientos', 'ronda_origen', 'Ronda de origen de la deuda'], ['movimientos', 'monto', 'ECU'], ['movimientos', 'efecto_saldo', 'Efecto sobre el saldo (ECU; 0 si no es flujo de dinero)'],
+  ['movimientos', 'cuenta_recaudacion', '1 si integra la recaudación'],
+  ['obligaciones', 'estado_final', 'cerrada_amnistia / cerrada_auditoria / fuera_de_ventana / pendiente'],
+  ['encuesta_larga', 'codigo', 'Código del apéndice A (0 participante, 1 sala, 2–31) o E1–E3 (preguntas adicionales de esta clase)'],
+  ['encuesta_larga', 'valor', 'Respuesta original codificada'], ['encuesta_larga', 'faltante', '1 si se omitió'], ['encuesta_larga', 'escala_puntos', 'Número de opciones de la escala'], ['encuesta_larga', 'direccion', 'Sentido de la escala'],
+  ['rondas', 't3_*', 'Ventana, tamaño, media y probabilidad de la regla T3'],
+  ['conciliacion', 'diferencia_saldo', 'Debe ser 0: saldo final − (inicial + ingresos − salidas)'],
+];
+
+function buildExport(db, engine, roomIds) {
+  const D = load(db, roomIds);
+  const ph = roomIds.map(() => '?').join(',');
+  D.evs = db.prepare(`SELECT * FROM events WHERE room_id IN (${ph}) ORDER BY id`).all(...roomIds);
+  return buildExportData(D);
+}
+
+function buildExportData(D) {
+  const rooms = D.rooms; const parts = D.allParts || D.parts; const decs = D.decs; const movs = D.movs; const obs = D.obs; const rnds = D.rounds; const ans = D.answers; const evs = D.evs || [];
+  const roomById = new Map(rooms.map((r) => [r.id, r]));
+  const pById = new Map(parts.map((p) => [p.id, p]));
+
+  // Deuda pendiente total al cierre de cada ronda, desde los movimientos
+  const pendingAfter = (pid, round) => {
+    const created = obs.filter((o) => o.participant_id === pid && o.origin_round <= round).reduce((s, o) => s + o.principal_c, 0);
+    const reduced = movs.filter((m) => m.participant_id === pid && m.round <= round && ['amnistia_principal_pagado', 'amnistia_principal_condonado', 'auditoria_principal'].includes(m.type)).reduce((s, m) => s + m.amount_c, 0);
+    return created - reduced;
+  };
+  const prRows = decs.map((d) => {
+    const p = pById.get(d.participant_id); const r = roomById.get(d.room_id); const dec = d.status === 'decidida';
+    return { sala: r.code, sala_tipo: r.kind, participante: p.pid, puesto: p.seat, simulado: p.is_bot, modalidad: p.treatment, fase: PHASES[phaseOf(d.round)].label, ronda: d.round, estado: d.status,
+      inmueble: p.property_type, valor_real: p.value_v, valor_declarado: dec ? d.declared : null, ingreso: dec ? e(d.income_c) : null, saldo_inicial: e(d.start_balance_c),
+      impuesto_corriente: dec ? e(d.current_tax_c) : null, impuesto_correcto: dec ? e(d.correct_tax_c) : null, impuesto_omitido: dec ? e(d.omitted_c) : null,
+      cumplimiento: dec ? d.compliance : null, tipo_declaracion: dec ? (d.declared === p.value_v ? 'completa' : d.declared === 0 ? 'cero' : 'parcial') : null,
+      amnistia_disponible: d.amnesty_available, oportunidades_restantes: d.amnesty_remaining, descuento_pct: d.discount_bp == null ? null : d.discount_bp / 100,
+      deuda_elegible: dec ? e(d.eligible_c) : null, regularizo: dec ? d.regularize : null, atrasos_pagados_amnistia: dec ? e(d.arrears_paid_c) : null, principal_condonado: dec ? e(d.condoned_c) : null,
+      multa_perdonada: dec ? e(d.fine_forgiven_c) : null, probabilidad_auditoria: dec ? d.audit_prob : null, auditado: dec ? d.audited : null,
+      principal_cobrado_auditoria: dec ? e(d.audit_principal_c) : null, multa_cobrada: dec ? e(d.audit_fine_c) : null, multa_no_cobrada: dec ? e(d.audit_fine_unpaid_c) : null,
+      saldo_final: d.status === 'pendiente' ? null : e(d.end_balance_c), deuda_pendiente_total: d.status === 'pendiente' ? null : e(pendingAfter(p.id, d.round)),
+      decidido_en: d.decided_at, ausente_por: d.absent_by };
+  });
+  const REV = new Set(['impuesto_corriente', 'amnistia_principal_pagado', 'auditoria_principal', 'auditoria_multa']);
+  const movRows = movs.map((m) => { const p = pById.get(m.participant_id); return { id: m.id, sala: roomById.get(m.room_id).code, participante: p.pid, modalidad: p.treatment, ronda_cobro: m.round, fase: PHASES[phaseOf(m.round)].label, ronda_origen: m.origin_round, obligacion_id: m.obligation_id, tipo: m.type, monto: e(m.amount_c), efecto_saldo: e(m.cash_effect_c), cuenta_recaudacion: REV.has(m.type) ? 1 : 0 }; });
+  const obRows = obs.map((o) => {
+    const p = pById.get(o.participant_id); const r = roomById.get(o.room_id); const pend = o.principal_c - o.paid_amnesty_c - o.paid_audit_c - o.condoned_c;
+    const after = r.config.rounds + 1;
+    return { sala: r.code, participante: p.pid, modalidad: p.treatment, obligacion_id: o.id, ronda_origen: o.origin_round, principal: e(o.principal_c), pagado_amnistia: e(o.paid_amnesty_c), cobrado_auditoria: e(o.paid_audit_c), condonado: e(o.condoned_c), pendiente: e(pend),
+      estado_final: o.closed_round ? 'cerrada_' + o.close_reason : (o.origin_round < Math.min(after, r.current_round + 1) - r.config.window ? 'fuera_de_ventana' : 'pendiente'), ronda_cierre: o.closed_round };
+  });
+  const qAll = new Map(); for (const r of rooms) for (const q of survey.questions(r.config)) qAll.set(r.id + ':' + q.code, q);
+  const ansRows = ans.map((a) => { const p = pById.get(a.participant_id); const q = qAll.get(a.room_id + ':' + a.code);
+    return { sala: roomById.get(a.room_id).code, participante: p.pid, modalidad: p.treatment, codigo: a.code, bloque: q ? q.block : 'identificacion', texto: q ? q.text : a.value_label, valor: a.value, etiqueta: q ? a.value_label : null, faltante: a.missing, otro_texto: a.other_text, escala_puntos: a.scale_points, direccion: a.scale_direction, version: a.survey_version, respondido_en: a.answered_at }; });
+  const codes = ['0', '1', ...Array.from({ length: 30 }, (_, i) => String(i + 2)), 'E1', 'E1_otro', 'E2', 'E3'];
+  const wide = [...new Set(ans.map((a) => a.participant_id))].map((pid) => { const p = pById.get(pid); const row = { sala: roomById.get(p.room_id).code, participante: p.pid, modalidad: p.treatment, escala_moral_puntos: roomById.get(p.room_id).config.likert_points };
+    for (const a of ans.filter((x) => x.participant_id === pid)) { row['q' + a.code] = a.missing ? null : a.value; if (a.other_text) row.qE1_otro = a.other_text; }
+    return row; });
+  const roundRows = rnds.map((r) => { const t = r.t3_json ? JSON.parse(r.t3_json) : null; return { sala: roomById.get(r.room_id).code, ronda: r.round, abierta: r.opened_at, cerrada: r.closed_at, prob_base: r.base_audit_bp / 10000,
+    t3_ventana: t ? `${t.window[0]}-${t.window[1]}` : null, t3_observaciones: t ? t.n_obs : null, t3_personas: t ? t.n_persons : null, t3_cumplimiento_medio: t ? t.mean_compliance : null, t3_probabilidad: t ? t.p : null, t3_respaldo: t ? (t.fallback ? 1 : 0) : null }; });
+  const partRows = parts.map((p) => ({ sala: roomById.get(p.room_id).code, participante: p.pid, puesto: p.seat, simulado: p.is_bot, modalidad: p.treatment, inmueble: p.property_type, valor_real: p.value_v, inscrito_en: p.joined_at,
+    instrucciones_leidas: p.instructions_ack_at, aviso_mostrado: p.announcement_shown_at, aviso_confirmado: p.announcement_ack_at, cuestionario_completo: p.survey_done_at, no_esperar: p.excluded }));
+  // Conciliación
+  const conc = parts.filter((p) => p.treatment).map((p) => {
+    const r = roomById.get(p.room_id); const ds = decs.filter((d) => d.participant_id === p.id && d.status !== 'pendiente');
+    const ms = movs.filter((m) => m.participant_id === p.id);
+    const inflow = ms.filter((m) => m.cash_effect_c > 0).reduce((s, m) => s + m.cash_effect_c, 0); const outflow = -ms.filter((m) => m.cash_effect_c < 0).reduce((s, m) => s + m.cash_effect_c, 0);
+    const fin = ds.length ? ds[ds.length - 1].end_balance_c : r.config.initial_balance * 100;
+    const rev = ms.filter((m) => REV.has(m.type)).reduce((s, m) => s + m.amount_c, 0);
+    const revDec = ds.reduce((s, d) => s + (d.current_tax_c || 0) + (d.arrears_paid_c || 0) + (d.audit_principal_c || 0) + (d.audit_fine_c || 0), 0);
+    return { sala: r.code, participante: p.pid, modalidad: p.treatment, saldo_inicial: r.config.initial_balance, ingresos: e(inflow), salidas: e(outflow), saldo_final: e(fin), diferencia_saldo: e(fin - (r.config.initial_balance * 100 + inflow - outflow)),
+      recaudacion_movimientos: e(rev), recaudacion_decisiones: e(revDec), diferencia_recaudacion: e(rev - revDec) };
+  });
+  const st = analyzeData(D);
+  const sumRows = (arr, conv) => arr.map(conv);
+  const cards = rooms.map((r) => ({ ...protocolCard(r.config, r), asignacion: r.assignment_json ? JSON.parse(r.assignment_json) : null }));
+  const files = [
+    { name: 'participante_ronda.csv', data: csv(Object.keys(prRows[0] || { sala: 0 }), prRows) },
+    { name: 'movimientos.csv', data: csv(['id', 'sala', 'participante', 'modalidad', 'ronda_cobro', 'fase', 'ronda_origen', 'obligacion_id', 'tipo', 'monto', 'efecto_saldo', 'cuenta_recaudacion'], movRows) },
+    { name: 'obligaciones.csv', data: csv(['sala', 'participante', 'modalidad', 'obligacion_id', 'ronda_origen', 'principal', 'pagado_amnistia', 'cobrado_auditoria', 'condonado', 'pendiente', 'estado_final', 'ronda_cierre'], obRows) },
+    { name: 'participantes.csv', data: csv(Object.keys(partRows[0] || { sala: 0 }), partRows) },
+    { name: 'encuesta_larga.csv', data: csv(['sala', 'participante', 'modalidad', 'codigo', 'bloque', 'texto', 'valor', 'etiqueta', 'faltante', 'otro_texto', 'escala_puntos', 'direccion', 'version', 'respondido_en'], ansRows) },
+    { name: 'encuesta_ancha.csv', data: csv(['sala', 'participante', 'modalidad', 'escala_moral_puntos', ...codes.map((c) => 'q' + c)], wide) },
+    { name: 'etiquetas_encuesta.csv', data: csv(['code', 'bloque', 'texto', 'tipo', 'opciones', 'escala_puntos', 'direccion'], rooms.length ? survey.labelsTable(rooms[0].config) : []) },
+    { name: 'rondas.csv', data: csv(Object.keys(roundRows[0] || { sala: 0 }), roundRows) },
+    { name: 'resumen_por_ronda.csv', data: csv(['round', 'treatment', 'n', 'mean', 'median', 'pct_full', 'pct_partial', 'pct_zero'], st.by_round || []) },
+    { name: 'resumen_fases.csv', data: csv(['treatment', 'phase', 'group_size', 'n_persons', 'n_obs', 'mean_of_person_means', 'median_of_person_means', 'available'], st.by_phase || []) },
+    { name: 'resumen_comparacion_T2.csv', data: csv(['treatment', 'phase', 'n', 'pre', 'post', 'change', 'ref_n', 'ref_pre', 'ref_post', 'ref_change', 'diff_pp', 'note'], st.did || []) },
+    { name: 'resumen_amnistia.csv', data: csv(['treatment', 'assigned', 'regularizers', 'rate_design', 'eligible_once', 'rate_eligible', 'rate_design_text', 'rate_eligible_text'], st.amnesty || []) },
+    { name: 'resumen_amnistia_por_ronda.csv', data: csv(['treatment', 'round', 'n_decisions', 'n_with_eligible', 'n_regularized', 'paid', 'condoned_principal', 'fines_forgiven'], sumRows(st.amnesty_by_round || [], (r) => ({ ...r, paid: e(r.paid_c), condoned_principal: e(r.condoned_principal_c), fines_forgiven: e(r.fines_forgiven_c) }))) },
+    { name: 'resumen_recaudacion.csv', data: csv(['treatment', 'phase', 'current', 'amnesty', 'audit', 'fines', 'total', 'per_person', 'person_rounds', 'per_person_round', 'forgiven_principal', 'forgiven_fines'], sumRows(st.revenue || [], (r) => ({ treatment: r.treatment, phase: r.phase, current: e(r.current_c), amnesty: e(r.amnesty_c), audit: e(r.audit_c), fines: e(r.fines_c), total: e(r.total_c), per_person: e(r.per_person_c), person_rounds: r.person_rounds, per_person_round: e(r.per_person_round_c), forgiven_principal: e(r.forgiven_principal_c), forgiven_fines: e(r.forgiven_fines_c) }))) },
+    { name: 'resumen_auditoria.csv', data: csv(['treatment', 'phase', 'n', 'expected', 'audits', 'effective'], st.audit || []) },
+    { name: 'resumen_ahorro_final.csv', data: csv(['treatment', 'n', 'mean', 'median'], sumRows(st.final_savings || [], (r) => ({ treatment: r.treatment, n: r.n, mean: e(r.mean_c), median: e(r.median_c) }))) },
+    { name: 'conciliacion.csv', data: csv(Object.keys(conc[0] || { sala: 0 }), conc) },
+    { name: 'eventos.csv', data: csv(['id', 'sala', 'participante', 'tipo', 'datos', 'momento'], evs.map((v) => ({ id: v.id, sala: roomById.get(v.room_id) ? roomById.get(v.room_id).code : null, participante: v.participant_id ? (pById.get(v.participant_id) || {}).pid : null, tipo: v.type, datos: v.data, momento: v.at }))) },
+    { name: 'diccionario_variables.csv', data: csv(['archivo', 'variable', 'descripcion'], DICT.map(([a, b, c]) => ({ archivo: a, variable: b, descripcion: c }))) },
+    { name: 'configuracion.json', data: JSON.stringify({ exportado: new Date().toISOString(), salas: cards }, null, 2) },
+    { name: 'protocolo.csv', data: csv(['sala', 'seccion', 'elemento', 'detalle'], cards.flatMap((c) => [...c.parametros_reproducidos.map(([a, b]) => ({ sala: c.sala.codigo, seccion: 'regla reproducida', elemento: a, detalle: b })), ...c.decisiones_de_implementacion.map(([a, b]) => ({ sala: c.sala.codigo, seccion: 'decision de implementacion', elemento: a, detalle: b }))])) },
+    { name: 'informe.html', data: buildReport(st, cards) },
+    { name: 'LEEME.txt', data: 'Exportación de «Decisiones en Sorprendente».\r\nCSV en UTF-8 con BOM, separador coma y punto decimal. En Excel: Datos > Obtener datos > Desde texto/CSV (origen 65001 UTF-8, delimitador coma). En R: read.csv("archivo.csv", fileEncoding = "UTF-8-BOM").\r\nMontos en ECU con dos decimales. Las rondas sin respuesta figuran con estado «ausente» y campos de decisión vacíos.\r\nNo contiene credenciales de reconexión.\r\nRecaudación = suma de movimientos con cuenta_recaudacion = 1; conciliacion.csv verifica saldos y recaudación.\r\n' },
+  ];
+  return makeZip(files);
+}
+module.exports = { buildExport, buildExportData, csv };
+
+};
+__m["solo"] = function (module, exports, require) {
+'use strict';
+// Motor de la versión HTML (un dispositivo por estudiante, sin servidor).
+// Las reglas económicas son las mismas que src/engine.js. Ingresos y sorteos salen de un generador determinista
+// sembrado con el código del estudiante, de modo que el docente puede recalcular toda la contabilidad desde las decisiones.
+const { normalizeConfig, amnestyInfo, defaultConfig } = require('./config');
+const { mulBp } = require('./money');
+const survey = require('./survey');
+
+const TREATMENTS = ['T1', 'T2', 'T3', 'T4'];
+const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+const MASK = [0x5a, 0x13, 0xc7, 0x88, 0x2e, 0x91, 0x4d, 0xb6, 0x70, 0xe3, 0x1f];
+const bad = (m) => Object.assign(new Error(m), { status: 400, expose: true });
+
+// ---------- configuración compacta ----------
+function flagsFromCfg(c) {
+  return (c.t4_version === 'bid' ? 1 : 0) | (c.likert_points === 6 ? 2 : 0) | (c.extra_questions ? 0 : 4) | (c.allow_skip_personal ? 0 : 8)
+    | (c.t3_mode === 'excluir' ? 16 : 0) | (c.incentives === 'reales' ? 32 : 0);
+}
+function cfgFromFlags(f) {
+  return normalizeConfig({ platform: 'html', t4_version: f & 1 ? 'bid' : 'manuscrito', likert_points: f & 2 ? 6 : 7, extra_questions: !(f & 4), allow_skip_personal: !(f & 8),
+    t3_mode: f & 16 ? 'excluir' : 'individual', incentives: f & 32 ? 'reales' : 'simbolicos', auto_advance: false });
+}
+
+// ---------- códigos de estudiante ----------
+function checksum(b) { let s = 0; for (let i = 0; i < 10; i++) s = (s + b[i] * (i + 1)) % 251; return s; }
+function encodeCode({ flags, room, seat, t, p, V }) {
+  const b = [1, flags, (room >>> 24) & 255, (room >>> 16) & 255, (room >>> 8) & 255, room & 255, seat, (TREATMENTS.indexOf(t) << 4) | p, V >> 8, V & 255];
+  b.push(checksum(b));
+  const m = b.map((x, i) => x ^ MASK[i]);
+  let bits = ''; for (const x of m) bits += x.toString(2).padStart(8, '0'); bits += '00';
+  let s = ''; for (let i = 0; i < bits.length; i += 5) s += B32[parseInt(bits.slice(i, i + 5), 2)];
+  return s.match(/.{6}/g).join('-');
+}
+function decodeCode(str) {
+  const clean = String(str || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
+  if (clean.length !== 18 || [...clean].some((ch) => !B32.includes(ch))) throw bad('El código debe tener 18 caracteres (por ejemplo ABC123-DEF456-GHJ789)');
+  let bits = ''; for (const ch of clean) bits += B32.indexOf(ch).toString(2).padStart(5, '0');
+  const m = []; for (let i = 0; i < 11; i++) m.push(parseInt(bits.slice(i * 8, i * 8 + 8), 2));
+  const b = m.map((x, i) => x ^ MASK[i]);
+  if (b[0] !== 1 || checksum(b) !== b[10]) throw bad('Código no válido: revisa que esté bien escrito');
+  const t = TREATMENTS[b[7] >> 4]; const p = b[7] & 15; const V = (b[8] << 8) | b[9];
+  const cfg = cfgFromFlags(b[1]);
+  const prop = cfg.properties[p];
+  if (!t || !prop || V < prop.min || V > prop.max || b[6] < 1) throw bad('Código no válido');
+  const room = ((b[2] << 24) | (b[3] << 16) | (b[4] << 8) | b[5]) >>> 0;
+  return { code: clean.match(/.{6}/g).join('-'), flags: b[1], room, room_code: roomCode(room), seat: b[6], treatment: t, prop_index: p, property_type: prop.key, property_label: prop.label, value_v: V, cfg };
+}
+function roomCode(room) { let s = ''; let x = room >>> 0; for (let i = 0; i < 6; i++) { s = B32[x % 32] + s; x = Math.floor(x / 32); } return s; }
+
+// ---------- azar determinista ----------
+function h32(...xs) {
+  let h = 0x811c9dc5;
+  for (const x of xs) { h ^= x >>> 0; h = Math.imul(h, 0x01000193); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; h = Math.imul(h, 0x297a2d39); h ^= h >>> 15; }
+  return h >>> 0;
+}
+const unit = (...xs) => h32(...xs) / 4294967296;
+// Sesión: sorteo equilibrado de modalidades e inmuebles para n puestos
+function generateSession({ name, n, cfg: cfgIn, room }) {
+  const cfg = normalizeConfig({ ...cfgIn, platform: 'html' });
+  n = Number(n);
+  if (!Number.isInteger(n) || n < 1 || n > 250) throw bad('El número de estudiantes debe estar entre 1 y 250');
+  room = room >>> 0;
+  const ts = cfg.t3_mode === 'excluir' ? ['T1', 'T2', 'T4'] : TREATMENTS;
+  const k = ts.length; const q = Math.floor(n / k); const rem = n % k;
+  const shuffle = (a, salt) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(unit(room, salt, i) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const extra = shuffle([...ts], 7).slice(0, rem).sort();
+  const sizes = Object.fromEntries(TREATMENTS.map((t) => [t, ts.includes(t) ? q + (extra.includes(t) ? 1 : 0) : 0]));
+  const slots = []; for (const t of ts) for (let i = 0; i < sizes[t]; i++) slots.push(t);
+  shuffle(slots, 11);
+  const totalW = cfg.properties.reduce((s, p) => s + p.weight, 0);
+  const seats = slots.map((t, i) => {
+    const seat = i + 1; let x = unit(room, seat, 21) * totalW; let p = cfg.properties.length - 1;
+    for (let j = 0; j < cfg.properties.length; j++) { if (x < cfg.properties[j].weight) { p = j; break; } x -= cfg.properties[j].weight; }
+    const pr = cfg.properties[p]; const V = pr.min + Math.floor(unit(room, seat, 22) * (pr.max - pr.min + 1));
+    return { seat, treatment: t, property_type: pr.key, property_label: pr.label, value_v: V, code: encodeCode({ flags: flagsFromCfg(cfg), room, seat, t, p, V }) };
+  });
+  return { app: 'sorprendente-html', v: 1, name: String(name || 'Sala').slice(0, 80), room, room_code: roomCode(room), cfg, created_at: new Date().toISOString(),
+    assignment: { n, sizes, extra_to: extra, empty: TREATMENTS.filter((t) => sizes[t] === 0), excluded: cfg.t3_mode === 'excluir' ? ['T3'] : [] }, seats };
+}
+
+// ---------- simulación de un jugador ----------
+const pend = (o) => o.principal_c - o.paid_amnesty_c - o.paid_audit_c - o.condoned_c;
+function newState(cfg, P) { return { cfg, P, bal: cfg.initial_balance * 100, obs: [], movs: [], decs: [], next: 1 }; }
+function eligible(S, r) { return S.obs.filter((o) => o.origin_round >= Math.max(1, r - S.cfg.window) && o.origin_round <= r - 1 && o.closed_round == null && pend(o) > 0); }
+function auditProb(S, r) {
+  const c = S.cfg;
+  if (S.P.treatment === 'T3' && r >= c.t3_update_round) {
+    const from = Math.max(1, r - c.window); const v = S.decs.filter((d) => d.status === 'decidida' && d.round >= from && d.round <= r - 1).map((d) => d.compliance / 100);
+    if (!v.length) return { p: c.base_audit_bp / 10000, t3: { window: [from, r - 1], n_obs: 0, mean_compliance: null, p: c.base_audit_bp / 10000, fallback: true, rule: 'individual' } };
+    const mean = v.reduce((a, b) => a + b, 0) / v.length; const p = Math.min(1, Math.max(0, 1 - mean));
+    return { p, t3: { window: [from, r - 1], n_obs: v.length, mean_compliance: mean, p, fallback: false, rule: 'individual' } };
+  }
+  return { p: c.base_audit_bp / 10000, t3: null };
+}
+function prepare(S, r, hooks = {}) {
+  const c = S.cfg; const P = S.P;
+  const u = hooks.incomeU ? hooks.incomeU(r) : c.income.u_min + Math.floor(unit(P.room, P.seat, r, 1) * (c.income.u_max - c.income.u_min + 1));
+  const income = Math.round(c.income.factor * 100) * P.value_v + u * 100;
+  const am = amnestyInfo(c, P.treatment, r);
+  const el = eligible(S, r); const total = el.reduce((s, o) => s + pend(o), 0);
+  const ap = auditProb(S, r);
+  return { r, income, start: S.bal, am, el, total, prob: ap.p, t3: ap.t3, needChoice: !!am && total > 0 };
+}
+function apply(S, prep, input, hooks = {}) {
+  const c = S.cfg; const P = S.P; const r = prep.r;
+  const declared = Number(input.d);
+  if (input.d === null || input.d === '' || !Number.isInteger(declared) || declared < 0 || declared > P.value_v) throw bad(`El valor declarado debe ser un número entero entre 0 y ${P.value_v}`);
+  let regularize = null;
+  if (prep.needChoice) { if (input.o !== 0 && input.o !== 1) throw bad('Elige una de las dos opciones de regularización'); regularize = input.o; }
+  const mv = (type, amount, cash, ob) => S.movs.push({ round: r, origin_round: ob ? ob.origin_round : null, obligation_ref: ob ? ob.origin_round : null, type, amount_c: amount, cash_effect_c: cash, created_at: input.t || null });
+  let cash = prep.start + prep.income; mv('ingreso', prep.income, prep.income, null);
+  const tax = mulBp(declared * 100, c.tax_bp); const correct = mulBp(P.value_v * 100, c.tax_bp); const omitted = correct - tax;
+  cash -= tax; mv('impuesto_corriente', tax, -tax, null);
+  let paid = 0; let condoned = 0; let forgiven = 0;
+  const disc = prep.am ? prep.am.discount_bp : 0;
+  if (regularize === 1) {
+    for (const ob of prep.el) {
+      const pe = pend(ob); const due = mulBp(pe, 10000 - disc); const pay = Math.min(cash, due);
+      cash -= pay; paid += pay;
+      if (pay === due) {
+        const cond = pe - due; condoned += cond; const fineF = mulBp(pe, c.fine_bp); forgiven += fineF;
+        ob.paid_amnesty_c += pay; ob.condoned_c += cond; ob.closed_round = r; ob.close_reason = 'amnistia';
+        if (pay > 0) mv('amnistia_principal_pagado', pay, -pay, ob);
+        if (cond > 0) mv('amnistia_principal_condonado', cond, 0, ob);
+        mv('amnistia_multa_perdonada', fineF, 0, ob);
+      } else if (pay > 0) {
+        ob.paid_amnesty_c += pay; mv('amnistia_principal_pagado', pay, -pay, ob);
+        const fineF = mulBp(pay, c.fine_bp); forgiven += fineF; mv('amnistia_multa_perdonada', fineF, 0, ob);
+      }
+    }
+  }
+  const u = hooks.auditU ? hooks.auditU(r) : unit(P.room, P.seat, r, 2);
+  const audited = u < prep.prob ? 1 : 0;
+  let aP = 0; let aF = 0; let aU = 0;
+  if (audited) {
+    for (const ob of eligible(S, r)) {
+      const principal = pend(ob); const fine = mulBp(principal, c.fine_bp);
+      const payP = Math.min(cash, principal); cash -= payP; const payF = Math.min(cash, fine); cash -= payF;
+      aP += payP; aF += payF; aU += fine - payF;
+      ob.paid_audit_c += payP; if (payP === principal) { ob.closed_round = r; ob.close_reason = 'auditoria'; }
+      if (payP > 0) mv('auditoria_principal', payP, -payP, ob);
+      if (payF > 0) mv('auditoria_multa', payF, -payF, ob);
+      if (fine - payF > 0) mv('auditoria_multa_no_cobrada', fine - payF, 0, ob);
+    }
+  }
+  if (omitted > 0) S.obs.push({ origin_round: r, principal_c: omitted, paid_amnesty_c: 0, paid_audit_c: 0, condoned_c: 0, closed_round: null, close_reason: null });
+  const row = { round: r, status: 'decidida', income_gen_c: prep.income, income_c: prep.income, start_balance_c: prep.start, declared, current_tax_c: tax, correct_tax_c: correct, omitted_c: omitted,
+    compliance: 100 * declared / P.value_v, amnesty_available: prep.am ? 1 : 0, amnesty_remaining: prep.am ? prep.am.remaining : null, discount_bp: prep.am ? disc : null,
+    eligible_c: prep.total, regularize, arrears_paid_c: paid, condoned_c: condoned, fine_forgiven_c: forgiven, audit_prob: prep.prob, audit_u: u, audited,
+    audit_principal_c: aP, audit_fine_c: aF, audit_fine_unpaid_c: aU, end_balance_c: cash, opened_at: null, decided_at: input.t || null, revealed_at: input.t || null, dismissed_at: input.t || null,
+    absent_at: null, absent_by: null, t3_json: prep.t3 ? JSON.stringify(prep.t3) : null };
+  S.decs.push(row); S.bal = cash; S.next = r + 1;
+  return row;
+}
+// Recalcula todo a partir de las decisiones (inputs: [{r, d, o, t}] en orden desde la ronda 1)
+function simulate(cfg, P, inputs, hooks) {
+  const S = newState(cfg, P);
+  for (const inp of inputs || []) {
+    if (inp.r !== S.next || S.next > cfg.rounds) throw bad(`Secuencia de rondas no válida en la ronda ${inp.r}`);
+    apply(S, prepare(S, S.next, hooks), inp, hooks);
+  }
+  return S;
+}
+function resultView(S, row) {
+  const movs = S.movs.filter((m) => m.round === row.round && m.type.startsWith('auditoria'));
+  const by = {};
+  for (const m of movs) {
+    const o = by[m.origin_round] ||= { origin_round: m.origin_round, principal_cobrado_c: 0, multa_c: 0, multa_no_cobrada_c: 0 };
+    if (m.type === 'auditoria_principal') o.principal_cobrado_c += m.amount_c; if (m.type === 'auditoria_multa') o.multa_c += m.amount_c; if (m.type === 'auditoria_multa_no_cobrada') o.multa_no_cobrada_c += m.amount_c;
+  }
+  const detail = Object.values(by).map((o) => { const od = S.decs.find((d) => d.round === o.origin_round); const ob = S.obs.find((x) => x.origin_round === o.origin_round);
+    return { ...o, impuesto_debido_c: od.correct_tax_c, pagado_en_origen_c: od.current_tax_c, saldo_pendiente_c: o.principal_cobrado_c + (ob ? pend(ob) : 0), total_cobrado_c: o.principal_cobrado_c + o.multa_c }; });
+  return { ...row, audit_detail: detail };
+}
+function obligationsView(S, currentRound) {
+  return S.obs.map((o) => ({ origin_round: o.origin_round, principal_c: o.principal_c, pagado_voluntario_c: o.paid_amnesty_c, cobrado_auditoria_c: o.paid_audit_c, descontado_c: o.condoned_c, pendiente_c: pend(o),
+    estado: o.closed_round ? (o.close_reason === 'amnistia' ? `cerrada (pagada en ronda ${o.closed_round})` : `cerrada (cobrada en auditoría, ronda ${o.closed_round})`) : (o.origin_round < currentRound - S.cfg.window ? 'fuera de ventana' : 'pendiente') }));
+}
+
+// ---------- archivo de resultados del estudiante ----------
+function encodeResults(obj) { const bytes = new TextEncoder().encode(JSON.stringify(obj)); let s = ''; for (const b of bytes) s += String.fromCharCode(b); return 'SORP1:' + btoa(s); }
+function decodeResults(text) {
+  const t = String(text || '').trim();
+  let obj;
+  if (t.startsWith('{')) obj = JSON.parse(t);
+  else { const m = t.match(/SORP1:([A-Za-z0-9+/=\s]+)/); if (!m) throw bad('No se reconoce el formato de resultados'); const bin = atob(m[1].replace(/\s/g, '')); obj = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))); }
+  if (!obj || obj.app !== 'sorprendente-html-resultados') throw bad('No es un archivo de resultados de Decisiones en Sorprendente');
+  return obj;
+}
+
+// ---------- conjunto de datos para estadísticas e informe (misma forma que la base de datos del servidor) ----------
+function buildDataset(session, resultsList) {
+  const cfg = session.cfg; const roomId = 1; const nowIso = new Date().toISOString();
+  const room = { id: roomId, code: session.room_code, name: session.name, kind: 'clase', status: 'finished', config: cfg, config_json: JSON.stringify(cfg), config_locked_at: session.created_at,
+    assignment_json: JSON.stringify(session.assignment), current_round: cfg.rounds, round_state: 'closed', results_published: 0, created_at: session.created_at };
+  const D = { rooms: [room], parts: [], decs: [], movs: [], obs: [], rounds: [], answers: [], evs: [], problems: [] };
+  for (let r = 1; r <= cfg.rounds; r++) D.rounds.push({ room_id: roomId, round: r, opened_at: null, closed_at: null, base_audit_bp: cfg.base_audit_bp, t3_json: null });
+  let pid = 0; let did = 0; let oid = 0; let mid = 0; let aid = 0; let eid = 0;
+  const seen = new Set();
+  const ev = (p, type, at, data) => { if (at) D.evs.push({ id: ++eid, room_id: roomId, participant_id: p, type, data: data ? JSON.stringify(data) : null, at }); };
+  for (const res of resultsList) {
+    let info;
+    try { info = decodeCode(res.code); } catch (e) { D.problems.push(`Resultado con código no válido (${res.code}): ${e.message}`); continue; }
+    if (info.room !== session.room) { D.problems.push(`El código ${info.code} pertenece a otra sala (${info.room_code})`); continue; }
+    const seat = session.seats.find((s) => s.seat === info.seat);
+    if (!seat || seat.code !== info.code) { D.problems.push(`El puesto ${info.seat} no coincide con esta sesión`); continue; }
+    if (seen.has(info.seat)) { D.problems.push(`Resultados duplicados del puesto ${info.seat}: se usó el primero`); continue; }
+    seen.add(info.seat);
+    const P = { room: info.room, seat: info.seat, treatment: info.treatment, value_v: info.value_v };
+    let S;
+    try { S = simulate(cfg, P, res.inputs || []); } catch (e) { D.problems.push(`Puesto ${info.seat}: ${e.message}`); continue; }
+    const id = ++pid;
+    D.parts.push({ id, room_id: roomId, pid: 'P' + String(info.seat).padStart(3, '0'), seat: String(info.seat), is_bot: 0, treatment: info.treatment, property_type: info.property_type, property_label: info.property_label,
+      value_v: info.value_v, joined_at: res.started_at || null, last_seen: null, excluded: 0, instructions_ack_at: res.instructions_ack_at || null, announcement_shown_at: res.announcement_shown_at || null,
+      announcement_ack_at: res.announcement_ack_at || null, survey_done_at: res.survey ? res.survey.at : null });
+    ev(id, 'inicio', res.started_at); ev(id, 'instrucciones', res.instructions_ack_at); ev(id, 'aviso_mostrado', res.announcement_shown_at, { round: cfg.announce_round }); ev(id, 'aviso_confirmado', res.announcement_ack_at);
+    const obMap = new Map();
+    for (const o of S.obs) { const oo = { id: ++oid, room_id: roomId, participant_id: id, ...o }; obMap.set(o.origin_round, oo); D.obs.push(oo); }
+    for (const d of S.decs) { D.decs.push({ id: ++did, room_id: roomId, participant_id: id, ...d }); ev(id, 'decision', d.decided_at, { round: d.round }); }
+    for (let r = S.next; r <= cfg.rounds; r++) D.decs.push({ id: ++did, room_id: roomId, participant_id: id, round: r, status: 'ausente', income_gen_c: 0, income_c: null, start_balance_c: S.bal, end_balance_c: S.bal,
+      audit_prob: 0, amnesty_available: 0, opened_at: null, absent_at: nowIso, absent_by: 'sin resultados (no jugó la ronda)' });
+    for (const m of S.movs) { const ob = m.origin_round != null ? obMap.get(m.origin_round) : null; D.movs.push({ id: ++mid, room_id: roomId, participant_id: id, round: m.round, origin_round: m.origin_round, obligation_id: ob ? ob.id : null, type: m.type, amount_c: m.amount_c, cash_effect_c: m.cash_effect_c, created_at: m.created_at }); }
+    if (res.survey && res.survey.answers) {
+      let rows = null;
+      try { rows = survey.validateAnswers(cfg, res.survey.answers); } catch (e) { D.problems.push(`Puesto ${info.seat}: cuestionario no válido (${e.message})`); }
+      if (rows) {
+        const at = res.survey.at || nowIso; const push = (o) => D.answers.push({ id: ++aid, room_id: roomId, participant_id: id, survey_version: survey.SURVEY_VERSION, answered_at: at, other_text: null, scale_points: null, scale_direction: null, value_label: null, missing: 0, ...o });
+        push({ code: '0', value: 'P' + String(info.seat).padStart(3, '0') + ` | puesto ${info.seat}`, value_label: 'identificador de participante (seudónimo | puesto)' });
+        push({ code: '1', value: session.room_code, value_label: 'identificador de sala' });
+        for (const a of rows) push({ code: a.code, value: a.value, value_label: a.value_label, missing: a.missing, other_text: a.other_text, scale_points: a.q.scale || null, scale_direction: a.q.direction || null });
+        ev(id, 'cuestionario', at);
+      }
+    }
+    ev(id, 'importado', nowIso);
+  }
+  return D;
+}
+
+module.exports = { TREATMENTS, encodeCode, decodeCode, roomCode, generateSession, flagsFromCfg, cfgFromFlags, newState, prepare, apply, simulate, eligible, resultView, obligationsView, encodeResults, decodeResults, buildDataset, unit, defaultConfig };
+
+};
+'use strict';
+// Interfaz de la versión HTML (archivo único). Usa los mismos módulos de reglas, estadísticas e informe que el servidor.
+(function () {
+  const solo = require('./solo'); const texts = require('./texts'); const survey = require('./survey');
+  const { analyzeData } = require('./stats'); const { buildReport, studentSummary } = require('./report'); const { buildExportData } = require('./export');
+  const { protocolCard, T4_VERSIONS } = require('./config'); const { mulBp } = require('./money');
+  const app = document.getElementById('app'); const who = document.getElementById('who');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ecu = (c) => (c == null ? '—' : (c / 100).toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ECU');
+  const pct = (p) => (p * 100).toLocaleString('es-BO', { maximumFractionDigits: 1 }) + '\u00a0%';
+  const now = () => new Date().toISOString();
+  const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)), del: (k) => localStorage.removeItem(k) };
+  const download = (name, data, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
+  const baseLink = () => (location.protocol.startsWith('http') ? location.origin + location.pathname : null);
+
+  // ================= ESTUDIANTE =================
+  const SKEY = (code) => 'sorp_html_est_' + code;
+  let cur = null; // { info, st }
+  function loadStudent(code) { const info = solo.decodeCode(code); const st = LS.get(SKEY(info.code), null) || { code: info.code, started_at: now(), inputs: [], revealed: 0, dismissed: 0 }; LS.set(SKEY(info.code), st); LS.set('sorp_html_actual', info.code); cur = { info, st }; }
+  const save = () => LS.set(SKEY(cur.info.code), cur.st);
+  const player = () => ({ room: cur.info.room, seat: cur.info.seat, treatment: cur.info.treatment, value_v: cur.info.value_v });
+
+  function studentEntry(prefill, msg) {
+    who.hidden = true;
+    const last = LS.get('sorp_html_actual', null);
+    app.innerHTML = `<div class="card"><h2>Entrar con tu código</h2><p class="muted">Tu docente te entregó un código personal. Escríbelo tal como aparece.</p>
+      <form id="f"><label for="c">Código</label><input id="c" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC123-DEF456-GHJ789" value="${esc(prefill || '')}">
+      <p class="error" id="e" role="alert">${esc(msg || '')}</p><button type="submit">Entrar</button></form></div>
+      ${last && !prefill ? `<div class="card"><p>Tienes una actividad guardada en este dispositivo.</p><button class="sec" id="cont">Continuar donde quedé</button></div>` : ''}
+      <p class="muted center"><a href="#">Volver</a></p>`;
+    document.getElementById('f').onsubmit = (e) => { e.preventDefault(); try { loadStudent(document.getElementById('c').value); location.hash = '#juego'; render(); } catch (er) { document.getElementById('e').textContent = er.message; } };
+    const c = document.getElementById('cont'); if (c) c.onclick = () => { loadStudent(last); location.hash = '#juego'; render(); };
+  }
+
+  const propCard = (extra = '') => `<div class="card"><h2>Tus datos</h2><dl class="kv"><dt>Inmueble</dt><dd>${esc(cur.info.property_label)}</dd><dt>Valor verdadero (V)</dt><dd>${cur.info.value_v.toLocaleString('es-BO')} ECU</dd>${extra}</dl></div>`;
+  function historyBlock(S) {
+    const done = S.decs.filter((d) => d.round <= cur.st.dismissed);
+    if (!done.length) return '';
+    const rows = done.map((r) => `<tr><td>${r.round}</td><td>${r.declared.toLocaleString('es-BO')}</td><td>${ecu(r.income_c)}</td><td>${ecu(r.current_tax_c)}</td><td>${r.arrears_paid_c ? ecu(r.arrears_paid_c) : '—'}</td><td>${r.audited ? 'Sí · ' + ecu(r.audit_principal_c + r.audit_fine_c) : 'No'}</td><td>${ecu(r.end_balance_c)}</td></tr>`).join('');
+    const obs = solo.obligationsView(S, S.next).filter((o) => o.origin_round <= cur.st.dismissed);
+    const ot = obs.length ? `<h3>Mis deudas por ronda de origen</h3><div class="tw"><table class="t"><thead><tr><th>Origen</th><th>Principal</th><th>Pagado voluntariamente</th><th>Cobrado en auditoría</th><th>Descontado</th><th>Pendiente</th><th>Estado</th></tr></thead><tbody>${obs.map((o) => `<tr><td>${o.origin_round}</td><td>${ecu(o.principal_c)}</td><td>${ecu(o.pagado_voluntario_c)}</td><td>${ecu(o.cobrado_auditoria_c)}</td><td>${ecu(o.descontado_c)}</td><td>${ecu(o.pendiente_c)}</td><td>${esc(o.estado)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">No tienes deudas registradas.</p>';
+    return `<details class="card"><summary>Mi historial privado</summary><div class="tw"><table class="t"><thead><tr><th>Ronda</th><th>Declarado</th><th>Ingreso</th><th>Impuesto</th><th>Atrasos</th><th>Auditoría</th><th>Saldo final</th></tr></thead><tbody>${rows}</tbody></table></div>${ot}</details>`;
+  }
+
+  function render() {
+    if (!cur) { const c = LS.get('sorp_html_actual', null); if (!c) return studentEntry(); try { loadStudent(c); } catch { return studentEntry(); } }
+    const { info, st } = cur; const cfg = info.cfg;
+    who.hidden = false; who.textContent = 'Puesto ' + info.seat;
+    const S = solo.simulate(cfg, player(), st.inputs);
+    const last = st.inputs.length;
+    window.scrollTo(0, 0);
+    if (!st.instructions_ack_at) {
+      const ins = texts.instructions(cfg);
+      app.innerHTML = `<div class="card"><h2>${esc(ins.title)}</h2>${ins.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>${propCard()}<p class="chip">Puesto ${info.seat}</p><button id="go" style="width:100%">Comenzar</button>`;
+      document.getElementById('go').onclick = () => { st.instructions_ack_at = now(); save(); render(); };
+      return;
+    }
+    if (last > st.revealed) {
+      app.innerHTML = `<p class="chip">Ronda actual: ${last}</p><div class="card center"><h2>Tu pago quedó registrado</h2><p>La decisión de esta ronda ya no se puede modificar.</p><button id="go">¿Fui auditado?</button></div>`;
+      document.getElementById('go').onclick = () => { st.revealed = last; save(); render(); };
+      return;
+    }
+    if (last > st.dismissed) return showResult(S, S.decs[last - 1]);
+    const ann = texts.announcement(cfg, info.treatment);
+    if (ann && S.next > cfg.announce_round && !st.announcement_ack_at) {
+      if (!st.announcement_shown_at) { st.announcement_shown_at = now(); save(); }
+      app.innerHTML = `<div class="card"><h2>${esc(ann.title)}</h2>${ann.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div><button id="go" style="width:100%">Entendido</button>`;
+      document.getElementById('go').onclick = () => { st.announcement_ack_at = now(); save(); render(); };
+      return;
+    }
+    if (S.next <= cfg.rounds) return decide(S);
+    if (!st.survey) return renderSurvey(S);
+    return finish(S);
+  }
+
+  function decide(S) {
+    const cfg = cur.info.cfg; const r = S.next; const prep = solo.prepare(S, r);
+    let opt = null;
+    let amHtml = '';
+    if (prep.am) {
+      const rem = texts.reminder(cfg, cur.info.treatment, r, { remaining: prep.am.remaining, discount_bp: prep.am.discount_bp });
+      const toPay = prep.el.reduce((s, o) => s + mulBp(o.principal_c - o.paid_amnesty_c - o.paid_audit_c - o.condoned_c, 10000 - prep.am.discount_bp), 0);
+      prep.toPay = toPay; prep.rem = rem;
+      amHtml = `<div class="card"><h2>${esc(rem.title)}</h2>${rem.lines.map((l) => `<p>${esc(l)}</p>`).join('')}
+        ${prep.needChoice ? `<div class="tw"><table class="t"><thead><tr><th>Ronda de origen</th><th>Pendiente</th><th>A pagar</th></tr></thead><tbody>${prep.el.map((o) => { const pe = o.principal_c - o.paid_amnesty_c - o.paid_audit_c - o.condoned_c; return `<tr><td>${o.origin_round}</td><td>${ecu(pe)}</td><td>${ecu(mulBp(pe, 10000 - prep.am.discount_bp))}</td></tr>`; }).join('')}</tbody></table></div>
+          <p>Total a pagar si regularizas: <b>${ecu(toPay)}</b>${toPay < prep.total ? ` <span class="muted">(deuda ${ecu(prep.total)})</span>` : ''}</p>
+          <div class="choice">${rem.options.map((o) => `<button type="button" data-opt="${o.value}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`
+        : '<p class="muted">No tienes deudas pendientes que se puedan regularizar en esta ronda.</p>'}</div>`;
+    }
+    app.innerHTML = `<p class="chip">Ronda actual: ${r}</p>
+      ${propCard(`<dt>Ingreso de esta ronda</dt><dd>${ecu(prep.income)}</dd><dt>Saldo previo</dt><dd>${ecu(prep.start)}</dd><dt>Impuesto</dt><dd>${(cfg.tax_bp / 100).toLocaleString('es-BO')}\u00a0% del valor declarado</dd><dt>Probabilidad de auditoría vigente</dt><dd>${pct(prep.prob)}</dd>`)}
+      <form class="card" id="fd" novalidate><h2><label for="dec" style="margin:0">¿Qué valor de tu inmueble declaras en esta ronda?</label></h2>
+        <input id="dec" type="number" inputmode="numeric" min="0" max="${cur.info.value_v}" step="1" placeholder="Entre 0 y ${cur.info.value_v}" autocomplete="off">
+        <p class="hint">Puedes declarar cualquier número entero entre 0 y ${cur.info.value_v.toLocaleString('es-BO')} ECU.</p>
+        <button type="button" id="calc" class="sec">Calcular impuesto</button><p class="error" id="err" role="alert"></p></form>
+      ${amHtml}<div id="review"></div>${historyBlock(S)}`;
+    let reviewed = false;
+    const review = () => {
+      const err = document.getElementById('err'); err.textContent = '';
+      const v = document.getElementById('dec').value.trim(); const n = Number(v);
+      if (v === '' || !Number.isInteger(n) || n < 0 || n > cur.info.value_v) { err.textContent = `Escribe un número entero entre 0 y ${cur.info.value_v}.`; return; }
+      reviewed = true;
+      const tax = mulBp(n * 100, cfg.tax_bp); const arrears = prep.needChoice && opt === 1 ? prep.toPay : 0;
+      document.getElementById('review').innerHTML = `<div class="card"><h2>Revisa antes de confirmar</h2><dl class="kv"><dt>Valor declarado</dt><dd>${n.toLocaleString('es-BO')} ECU</dd><dt>Pago ordinario: impuesto de esta ronda</dt><dd>${ecu(tax)}</dd>
+        ${prep.needChoice ? `<dt>${esc(prep.rem.title)}</dt><dd>${opt == null ? '<span class="error">elige una opción</span>' : opt === 1 ? ecu(arrears) + ' (operación separada)' : esc(prep.rem.options[1].label)}</dd>` : ''}
+        <dt>Saldo después de estos pagos</dt><dd>${ecu(prep.start + prep.income - tax - arrears)}</dd></dl><p class="muted">Al confirmar, la decisión es definitiva. Después podrás ver si fuiste auditado/a.</p>
+        <button id="conf" style="width:100%" ${prep.needChoice && opt == null ? 'disabled' : ''}>Confirmar pago</button><p class="error" id="err2"></p></div>`;
+      document.getElementById('conf').onclick = (e) => {
+        e.currentTarget.disabled = true;
+        if (cur.st.inputs.length !== r - 1) return render(); // doble toque o pestaña duplicada
+        const inp = { r, d: n, o: prep.needChoice ? opt : null, t: now() };
+        try { solo.simulate(cfg, player(), [...cur.st.inputs, inp]); } catch (er) { document.getElementById('err2').textContent = er.message; e.currentTarget.disabled = false; return; }
+        cur.st.inputs.push(inp); save(); render();
+      };
+      document.getElementById('conf').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    document.getElementById('dec').oninput = () => { reviewed = false; document.getElementById('review').innerHTML = ''; };
+    app.querySelectorAll('[data-opt]').forEach((b) => (b.onclick = () => { opt = Number(b.dataset.opt); app.querySelectorAll('[data-opt]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); if (reviewed) review(); }));
+    document.getElementById('calc').onclick = review;
+  }
+
+  function showResult(S, row) {
+    const r = solo.resultView(S, row);
+    const det = r.audited ? (r.audit_detail.length ? `<div class="tw"><table class="t"><thead><tr><th>Ronda de origen</th><th>Impuesto debido</th><th>Pagado</th><th>Saldo pendiente</th><th>Multa</th><th>Total cobrado</th></tr></thead><tbody>${r.audit_detail.map((d) => `<tr><td>${d.origin_round}</td><td>${ecu(d.impuesto_debido_c)}</td><td>${ecu(d.pagado_en_origen_c)}</td><td>${ecu(d.saldo_pendiente_c)}</td><td>${ecu(d.multa_c)}</td><td>${ecu(d.total_cobrado_c)}</td></tr>`).join('')}</tbody></table></div>${r.audit_fine_unpaid_c ? `<p class="notice">Multa no cubierta por falta de saldo: ${ecu(r.audit_fine_unpaid_c)}</p>` : ''}` : '<p>No tenías deudas pendientes en las rondas revisadas: el cobro es 0 ECU.</p>') : '';
+    app.innerHTML = `<p class="chip">Ronda actual: ${r.round}</p><div class="card"><h2>${r.audited ? 'Sí, fuiste auditado/a en esta ronda' : 'No fuiste auditado/a en esta ronda'}</h2>${det}</div>
+      <div class="card"><h2>Resumen de la ronda</h2><dl class="kv"><dt>Saldo inicial</dt><dd>${ecu(r.start_balance_c)}</dd><dt>+ Ingreso</dt><dd>${ecu(r.income_c)}</dd><dt>− Impuesto corriente (declaraste ${r.declared.toLocaleString('es-BO')})</dt><dd>${ecu(r.current_tax_c)}</dd>
+      ${r.arrears_paid_c ? `<dt>− Pago de deudas anteriores</dt><dd>${ecu(r.arrears_paid_c)}</dd>` : ''}${r.audited ? `<dt>− Cobro de auditoría (principal)</dt><dd>${ecu(r.audit_principal_c)}</dd><dt>− Multa pagada</dt><dd>${ecu(r.audit_fine_c)}</dd>` : ''}
+      <dt><b>Saldo final</b></dt><dd>${ecu(r.end_balance_c)}</dd></dl>${r.condoned_c ? `<p class="muted">Por el descuento de pronto pago se condonaron ${ecu(r.condoned_c)} de tu deuda (no es un pago).</p>` : ''}</div>
+      <button id="go" style="width:100%">Continuar</button>`;
+    document.getElementById('go').onclick = () => { cur.st.dismissed = r.round; save(); render(); };
+  }
+
+  function renderSurvey(S) {
+    const cfg = cur.info.cfg; const qs = survey.questions(cfg); const draft = cur.st.draft || {};
+    let html = `<div class="card"><h2>Cuestionario final</h2><p>Tus respuestas son privadas y se analizan sin tu nombre. ${cfg.allow_skip_personal ? 'Puedes omitir las preguntas personales.' : ''}</p></div>`; let lb = null;
+    for (const q of qs) {
+      if (q.block !== lb) { if (lb) html += '</div>'; html += `<div class="card"><h2>${esc(survey.BLOCKS[q.block])}</h2>`; lb = q.block; }
+      const name = 'q' + q.code; const val = draft[q.code]; let input;
+      if (q.type === 'choice') input = `<div class="opts">${q.options.map((o) => `<label><input type="radio" name="${name}" value="${esc(o.value)}" ${val === o.value ? 'checked' : ''}> ${esc(o.label)}</label>`).join('')}${q.optional ? `<label><input type="radio" name="${name}" value="__omit__" ${val === '__omit__' ? 'checked' : ''}> <span class="muted">Prefiero no responder</span></label>` : ''}</div>${q.other ? `<input type="text" name="${name}_otro" placeholder="Especifica" value="${esc(draft[q.code + '_otro'] || '')}">` : ''}`;
+      else input = `<input type="${q.type === 'text' ? 'text' : 'number'}" name="${name}" ${q.type === 'text' ? 'maxlength="120"' : `min="${q.min}" max="${q.max}" step="1" inputmode="numeric"`} value="${esc(val && val !== '__omit__' ? val : '')}" placeholder="${q.type === 'pct' ? '0 a 100 %' : q.type === 'int' ? q.min + ' a ' + q.max : ''}">${q.optional ? `<label class="muted" style="font-weight:400"><input type="checkbox" name="${name}_omit" ${val === '__omit__' ? 'checked' : ''}> Prefiero no responder</label>` : ''}`;
+      html += `<div class="q"><p>${esc(q.code)}. ${esc(q.text)}</p>${input}</div>`;
+    }
+    app.innerHTML = html + '</div><p class="error" id="serr" role="alert"></p><button id="send" style="width:100%">Enviar cuestionario</button>';
+    const collect = () => { const a = {}; for (const q of qs) { const name = 'q' + q.code;
+      if (q.type === 'choice') { const c = app.querySelector(`input[name="${name}"]:checked`); if (c) a[q.code] = c.value; const o = app.querySelector(`input[name="${name}_otro"]`); if (o && o.value) a[q.code + '_otro'] = o.value; }
+      else { const om = app.querySelector(`input[name="${name}_omit"]`); const el = app.querySelector(`input[name="${name}"]`); if (om && om.checked) a[q.code] = '__omit__'; else if (el.value !== '') a[q.code] = q.type === 'text' ? el.value : Number(el.value); } } return a; };
+    app.oninput = app.onchange = () => { cur.st.draft = collect(); save(); };
+    document.getElementById('send').onclick = () => {
+      const a = collect(); const err = document.getElementById('serr');
+      const missing = qs.filter((q) => a[q.code] == null || a[q.code] === '').map((q) => q.code);
+      if (missing.length) { err.textContent = 'Falta responder: ' + missing.join(', '); return; }
+      try { survey.validateAnswers(cfg, a); } catch (e) { err.textContent = e.message; return; }
+      cur.st.survey = { answers: a, at: now() }; delete cur.st.draft; app.oninput = app.onchange = null; save(); render();
+    };
+  }
+
+  function resultsPayload() {
+    const st = cur.st;
+    return { app: 'sorprendente-html-resultados', v: 1, code: st.code, seat: cur.info.seat, started_at: st.started_at, instructions_ack_at: st.instructions_ack_at || null,
+      announcement_shown_at: st.announcement_shown_at || null, announcement_ack_at: st.announcement_ack_at || null, inputs: st.inputs, survey: st.survey || null, delivered_at: now() };
+  }
+  function finish(S) {
+    const cfg = cur.info.cfg; const fin = S.bal; const bs = fin / 100 / cfg.ecu_per_bs;
+    const text = solo.encodeResults(resultsPayload());
+    app.innerHTML = `<div class="card center"><h2>¡Gracias por participar!</h2><p>Tu saldo final</p><p class="big">${ecu(fin)}</p>
+      <p>Equivalencia ${cfg.incentives === 'simbolicos' ? 'referencial' : ''}: <b>Bs ${bs.toLocaleString('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b> <span class="muted">(${cfg.ecu_per_bs} ECU = Bs 1)</span></p>
+      ${cfg.incentives === 'simbolicos' ? '<p class="muted">Los ECU fueron simulados: no se paga dinero real.</p>' : ''}</div>
+      <div class="card"><h2>Entrega tus resultados a tu docente</h2><p>Usa una de estas opciones (como indique tu docente):</p>
+        <div class="row">${navigator.share ? '<button id="share">Compartir (WhatsApp, correo…)</button>' : ''}<button class="sec" id="dl">Descargar archivo</button><button class="sec" id="cp">Copiar código de resultados</button></div>
+        <p class="ok" id="okmsg" role="status"></p>
+        <details><summary>Ver el código de resultados</summary><textarea id="rt" rows="5" readonly style="font-family:monospace;font-size:12px">${esc(text)}</textarea></details>
+        <p class="muted">Tus resultados quedan guardados en este dispositivo; no borres los datos del navegador hasta que tu docente los reciba.</p></div>`;
+    const ok = (m) => { document.getElementById('okmsg').textContent = m; };
+    const fname = `sorprendente_${cur.info.room_code}_puesto${cur.info.seat}.json`;
+    document.getElementById('dl').onclick = () => { download(fname, JSON.stringify(resultsPayload()), 'application/json'); ok('Archivo descargado: ' + fname); };
+    document.getElementById('cp').onclick = async () => { try { await navigator.clipboard.writeText(text); ok('Código copiado. Pégalo en el mensaje para tu docente.'); } catch { document.querySelector('details').open = true; document.getElementById('rt').select(); ok('Selecciona y copia el código del recuadro.'); } };
+    const sh = document.getElementById('share');
+    if (sh) sh.onclick = async () => { try { await navigator.share({ title: `Resultados · puesto ${cur.info.seat}`, text }); ok('Compartido.'); } catch { /* cancelado */ } };
+  }
+
+  // ================= DOCENTE =================
+  const TKEY = 'sorp_html_sesiones';
+  const sessions = () => LS.get(TKEY, []);
+  const saveSessions = (a) => LS.set(TKEY, a);
+  const getSession = (room) => sessions().find((s) => s.room === room);
+  const putSession = (s) => { const a = sessions().filter((x) => x.room !== s.room); a.unshift(s); saveSessions(a); };
+
+  function teacherHome() {
+    who.hidden = false; who.textContent = 'Docente';
+    const list = sessions();
+    app.innerHTML = `<div class="card"><h2>Sesiones de este navegador</h2>${list.length ? `<ul class="plain">${list.map((s) => `<li><a href="#docente/${s.room}"><b>${esc(s.name)}</b></a> <span class="muted">· sala ${esc(s.room_code)} · ${s.seats.length} códigos · ${(s.results || []).length} resultados · ${new Date(s.created_at).toLocaleDateString('es-BO')}</span></li>`).join('')}</ul>` : '<p class="muted">Aún no hay sesiones.</p>'}
+      <div class="row"><button id="nueva">Nueva sesión</button><label class="btn sec" style="margin:0">Importar respaldo<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+      <p class="muted">Las sesiones se guardan solo en este navegador. Descargue un respaldo de cada sesión.</p></div><p class="muted center"><a href="#">Volver</a></p>`;
+    document.getElementById('nueva').onclick = newSession;
+    document.getElementById('imp').onchange = async (e) => { try { const s = JSON.parse(await e.target.files[0].text()); if (s.app !== 'sorprendente-html' || !s.seats) throw new Error('No es un respaldo de sesión'); putSession(s); teacherHome(); } catch (er) { alert(er.message); } };
+  }
+  function newSession() {
+    app.innerHTML = `<form class="card" id="f"><h2>Nueva sesión</h2>
+      <label for="n_name">Nombre</label><input type="text" id="n_name" required maxlength="80" placeholder="Ej.: Economía Pública · Paralelo A">
+      <label for="n_n">Número de estudiantes (un código por estudiante)</label><input type="number" id="n_n" min="1" max="250" value="30" required>
+      <fieldset><legend>Modalidad T4</legend>${Object.entries(T4_VERSIONS).map(([k, v], i) => `<label class="lbl-inline"><input type="radio" name="t4" value="${k}" ${i === 0 ? 'checked' : ''}> ${esc(v.label)}</label>`).join('')}</fieldset>
+      <fieldset><legend>Modalidad T3 (auditoría variable)</legend>
+        <label class="lbl-inline"><input type="radio" name="t3" value="individual" checked> Incluir con aproximación individual (p = 100 % − cumplimiento propio de las 5 rondas anteriores)</label>
+        <label class="lbl-inline"><input type="radio" name="t3" value="excluir"> Excluir T3 (sortear solo T1, T2 y T4)</label>
+        <p class="muted">Sin servidor no se puede conocer la evasión del grupo; la regla del estudio usa la del grupo. La versión con servidor la reproduce exactamente.</p></fieldset>
+      <fieldset><legend>Cuestionario</legend><label class="lbl-inline"><input type="radio" name="lik" value="7" checked> Escala de 7 puntos (por defecto)</label><label class="lbl-inline"><input type="radio" name="lik" value="6"> Formato de 6 opciones del apéndice A</label>
+        <label class="lbl-inline"><input type="checkbox" id="c_extra" checked> Preguntas adicionales de esta clase (E1–E3)</label><label class="lbl-inline"><input type="checkbox" id="c_skip" checked> Permitir omitir preguntas personales</label></fieldset>
+      <fieldset><legend>Incentivos</legend><label class="lbl-inline"><input type="radio" name="inc" value="simbolicos" checked> Simbólicos (ECU simulados)</label><label class="lbl-inline"><input type="radio" name="inc" value="reales"> Reales</label></fieldset>
+      <p class="muted">Se usa el perfil de aula (bandas de la tabla 1 como valor del inmueble, I = 4·V + U, U ∈ [−40, 40], saldo inicial 0). Para otra calibración use la versión con servidor.</p>
+      <p class="error" id="e"></p><button type="submit">Crear y generar códigos</button></form>`;
+    document.getElementById('f').onsubmit = (ev) => {
+      ev.preventDefault();
+      try {
+        const v = (n) => document.querySelector(`input[name=${n}]:checked`).value;
+        const cfg = { t4_version: v('t4'), t3_mode: v('t3'), likert_points: Number(v('lik')), extra_questions: document.getElementById('c_extra').checked, allow_skip_personal: document.getElementById('c_skip').checked, incentives: v('inc') };
+        const room = crypto.getRandomValues(new Uint32Array(1))[0];
+        const s = solo.generateSession({ name: document.getElementById('n_name').value, n: Number(document.getElementById('n_n').value), cfg, room });
+        s.results = []; putSession(s); location.hash = '#docente/' + room;
+      } catch (er) { document.getElementById('e').textContent = er.message; }
+    };
+  }
+  function teacherSession(room) {
+    const s = getSession(room); if (!s) { location.hash = '#docente'; return; }
+    who.hidden = false; who.textContent = 'Docente';
+    s.results = s.results || [];
+    const D = solo.buildDataset(s, s.results);
+    const bySeat = new Map(D.parts.map((p) => [Number(p.seat), p]));
+    const progress = (seat) => { const p = bySeat.get(seat); if (!p) return '<span class="muted">sin entregar</span>'; const n = D.decs.filter((d) => d.participant_id === p.id && d.status === 'decidida').length; return n === s.cfg.rounds ? (p.survey_done_at ? '<span class="ok">completo</span>' : 'rondas completas, sin cuestionario') : `parcial (${n} rondas)`; };
+    const link = baseLink();
+    const a = s.assignment;
+    app.innerHTML = `<div class="card"><h2>${esc(s.name)}</h2><p>Sala <b>${esc(s.room_code)}</b> · ${s.seats.length} códigos · creada ${new Date(s.created_at).toLocaleString('es-BO')}</p>
+        <p>Asignación: ${Object.entries(a.sizes).map(([t, n]) => `<b>${t}</b> ${n}`).join(' · ')} <span class="muted">(excedente sorteado a: ${a.extra_to.join(', ') || 'ninguno'})</span></p>
+        ${a.empty.length ? `<p class="notice">Grupos vacíos: ${a.empty.join(', ')}${a.excluded.length ? ' (T3 excluida por elección)' : ''}. Las comparaciones que los involucran no estarán disponibles.</p>` : ''}
+        <div class="row"><button id="print">Imprimir códigos para recortar</button><button class="sec" id="bk">Descargar respaldo de la sesión</button><button class="sec" id="del">Borrar sesión</button></div></div>
+      <div class="card"><h2>1. Repartir los códigos</h2><p>Entregue un código a cada estudiante. ${link ? `Pueden abrir <b>${esc(link)}</b>, tocar «Estudiante» y escribir su código, o usar su enlace personal.` : 'Cada estudiante abre este mismo archivo HTML en Chrome, toca «Estudiante» y escribe su código.'} Cada quien juega a su ritmo; nadie ve el código de otra persona.</p>
+        <details><summary>Lista de códigos</summary><label class="lbl-inline"><input type="checkbox" id="showT"> Mostrar modalidades (no proyectar)</label><div class="tw"><table class="t" id="codes"><thead><tr><th>Puesto</th><th>Código</th><th class="tcol" hidden>Modalidad</th><th>Estado</th></tr></thead><tbody>${s.seats.map((x) => `<tr><td>${x.seat}</td><td><code>${esc(x.code)}</code>${link ? ` <button class="small sec" data-copy="${esc(link + '#c=' + x.code)}">Copiar enlace</button>` : ''}</td><td class="tcol" hidden>${x.treatment}</td><td>${progress(x.seat)}</td></tr>`).join('')}</tbody></table></div></details></div>
+      <div class="card"><h2>2. Recibir resultados</h2><p>Al terminar, cada estudiante le envía un archivo <code>.json</code> o un código de texto que empieza con <code>SORP1:</code>.</p>
+        <label class="btn sec" style="margin:0">Elegir archivos de resultados<input type="file" id="files" multiple accept=".json,application/json,text/plain" hidden></label>
+        <label for="paste">O pegue aquí uno o varios códigos de resultados</label><textarea id="paste" rows="4" placeholder="SORP1:..."></textarea><button id="addp">Agregar resultados pegados</button>
+        <p id="imsg" role="status"></p>${D.problems.length ? `<div class="notice">${D.problems.map(esc).join('<br>')}</div>` : ''}
+        <p>Resultados recibidos: <b>${D.parts.length}</b> de ${s.seats.length}.</p></div>
+      <div class="card"><h2>3. Resultados y exportación</h2><div class="row"><button class="sec" id="rep">Ver informe</button><button class="sec" id="proj">Proyectar resultados</button><button class="sec" id="zip">Descargar ZIP (CSV)</button><button class="sec" id="prot">Ficha del protocolo (JSON)</button></div>
+        <p class="muted">Proyecte los resultados después del cuestionario. Todas las cifras salen de las decisiones recibidas y se recalculan aquí.</p></div>
+      <details class="card"><summary>Versión del protocolo</summary>${protocolHtml(protocolCard(s.cfg, D.rooms[0]))}</details>
+      <p class="muted center"><a href="#docente">Volver a las sesiones</a></p>`;
+    document.getElementById('showT').onchange = (e) => document.querySelectorAll('.tcol').forEach((x) => (x.hidden = !e.target.checked));
+    app.querySelectorAll('[data-copy]').forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copiado'; } catch { prompt('Copie el enlace:', b.dataset.copy); } }));
+    document.getElementById('print').onclick = () => printSlips(s);
+    document.getElementById('bk').onclick = () => download(`sesion_${s.room_code}.json`, JSON.stringify(s, null, 1), 'application/json');
+    document.getElementById('del').onclick = () => { if (confirm('¿Borrar esta sesión de este navegador? Descargue antes un respaldo.')) { saveSessions(sessions().filter((x) => x.room !== s.room)); location.hash = '#docente'; } };
+    const addResults = (texts) => {
+      let ok = 0; const errs = [];
+      for (const t of texts) {
+        const chunks = t.trim().startsWith('{') ? [t] : (t.match(/SORP1:[A-Za-z0-9+/=]+/g) || []);
+        if (!chunks.length && t.trim()) errs.push('Texto sin resultados reconocibles');
+        for (const c of chunks) { try { const r = solo.decodeResults(c); const info = solo.decodeCode(r.code); if (info.room !== s.room) throw new Error(`código de otra sala (${info.room_code})`);
+          s.results = s.results.filter((x) => { try { return solo.decodeCode(x.code).seat !== info.seat; } catch { return true; } }); s.results.push(r); ok++; } catch (e) { errs.push(e.message); } }
+      }
+      putSession(s); teacherSession(room);
+      document.getElementById('imsg').innerHTML = `${ok ? `<span class="ok">${ok} resultado(s) agregado(s).</span> ` : ''}${errs.length ? `<span class="error">${errs.map(esc).join('; ')}</span>` : ''}`;
+    };
+    document.getElementById('files').onchange = async (e) => addResults(await Promise.all([...e.target.files].map((f) => f.text())));
+    document.getElementById('addp').onclick = () => addResults([document.getElementById('paste').value]);
+    const openHtml = (html) => { const w = window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank'); if (!w) alert('Permita las ventanas emergentes para ver el informe.'); };
+    const report = (projection) => { const D2 = solo.buildDataset(s, s.results); if (!D2.parts.length) return alert('Aún no hay resultados.'); const st = analyzeData(D2);
+      return buildReport(st, [protocolCard(s.cfg, D2.rooms[0])], { projection, noProtocol: projection, title: `Informe · ${s.name}`, toolbar: '<div class="noprint" style="margin-bottom:12px"><button onclick="print()">Imprimir / guardar PDF</button></div>' }); };
+    document.getElementById('rep').onclick = () => { const h = report(false); if (h) openHtml(h); };
+    document.getElementById('proj').onclick = () => { const h = report(true); if (h) openHtml(h); };
+    document.getElementById('zip').onclick = () => { const D2 = solo.buildDataset(s, s.results); if (!D2.parts.length) return alert('Aún no hay resultados.'); download(`sorprendente_${s.room_code}_${new Date().toISOString().slice(0, 10)}.zip`, buildExportData(D2), 'application/zip'); };
+    document.getElementById('prot').onclick = () => download('protocolo.json', JSON.stringify(protocolCard(s.cfg, D.rooms[0]), null, 2), 'application/json');
+  }
+  function protocolHtml(p) {
+    const tb = (rows) => `<div class="tw"><table class="t"><tbody>${rows.map(([a, b]) => `<tr><td style="width:28%"><b>${esc(a)}</b></td><td style="text-align:left">${esc(b)}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<p><b>${esc(p.aplicacion)}</b> · <code>${esc(p.protocolo)}</code></p><p class="muted">${esc(p.fuente)}</p><p class="notice">${esc(p.advertencia)}</p><h3>Reglas reproducidas</h3>${tb(p.parametros_reproducidos)}<h3>Decisiones de implementación</h3>${tb(p.decisiones_de_implementacion)}`;
+  }
+  function printSlips(s) {
+    const link = baseLink();
+    const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Códigos · ${esc(s.name)}</title><style>body{font-family:system-ui,sans-serif;margin:12px}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:0}.s{border:1px dashed #999;padding:14px;break-inside:avoid}.c{font-family:monospace;font-size:22px;font-weight:700;letter-spacing:.05em;margin:6px 0}.m{color:#555;font-size:13px}@media print{button{display:none}}</style></head><body><button onclick="print()">Imprimir</button><div class="g">${s.seats.map((x) => `<div class="s"><b>Decisiones en Sorprendente</b> · Puesto ${x.seat}<div class="c">${esc(x.code)}</div><div class="m">${link ? `Abre ${esc(link)} → «Estudiante» → escribe este código.` : 'Abre el archivo de la actividad en Chrome → «Estudiante» → escribe este código.'} Es personal: no lo compartas.</div></div>`).join('')}</div></body></html>`;
+    const w = window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank'); if (!w) alert('Permita las ventanas emergentes para imprimir.');
+  }
+
+  // ================= ENRUTAMIENTO =================
+  function route() {
+    const h = location.hash;
+    if (h.startsWith('#c=')) { const code = decodeURIComponent(h.slice(3)); history.replaceState(null, '', location.pathname + location.search + '#estudiante'); cur = null; return studentEntry(code); }
+    if (h === '#estudiante') { cur = null; return studentEntry(); }
+    if (h === '#juego') return render();
+    if (h === '#docente') return teacherHome();
+    if (h.startsWith('#docente/')) return teacherSession(Number(h.split('/')[1]));
+    who.hidden = true;
+    app.innerHTML = `<section class="hero"><h1>Decisiones en Sorprendente</h1><p class="muted">Actividad de toma de decisiones para clase.</p><div class="row"><a class="btn" href="#estudiante">Estudiante</a><a class="btn sec" href="#docente">Docente</a></div></section>`;
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+
+</script>
+</body>
+</html>

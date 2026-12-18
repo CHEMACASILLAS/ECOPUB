@@ -29,8 +29,10 @@ function load(db, roomIds) {
   return { rooms, parts, decs, movs, obs, rounds, answers };
 }
 
-function analyze(db, roomIds) {
-  const D = load(db, roomIds);
+function analyze(db, roomIds) { return analyzeData(load(db, roomIds)); }
+
+// D = { rooms, parts, decs, movs, obs, rounds, answers } con la forma de las filas de la base de datos
+function analyzeData(D) {
   const cfg = D.rooms[0] ? D.rooms[0].config : null;
   const pById = new Map(D.parts.map((p) => [p.id, p]));
   const decided = D.decs.filter((d) => d.status === 'decidida' && pById.has(d.participant_id));
@@ -197,4 +199,4 @@ function analyze(db, roomIds) {
   return out;
 }
 
-module.exports = { analyze, TS, TLABEL, mean, median };
+module.exports = { analyze, analyzeData, load, TS, TLABEL, mean, median };

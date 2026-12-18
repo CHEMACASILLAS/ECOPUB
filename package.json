@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node --no-warnings src/server.js",
     "test": "node --no-warnings --test test/*.test.js",
-    "test:e2e": "node --no-warnings test/e2e.mjs"
+    "test:e2e": "node --no-warnings test/e2e.mjs",
+    "build:html": "node html/build.js",
+    "test:e2e-html": "node html/build.js && node --no-warnings test/e2e-html.mjs"
   },
   "license": "MIT",
   "dependencies": {

@@ -1,7 +1,7 @@
 'use strict';
 // Exportación: ZIP con CSV UTF-8 (BOM, separador coma, punto decimal) + configuración + informe.
 const { makeZip } = require('./zip');
-const { analyze } = require('./stats');
+const { analyzeData, load } = require('./stats');
 const { buildReport } = require('./report');
 const { protocolCard, phaseOf, PHASES } = require('./config');
 const survey = require('./survey');
@@ -41,17 +41,16 @@ const DICT = [
 ];
 
 function buildExport(db, engine, roomIds) {
+  const D = load(db, roomIds);
   const ph = roomIds.map(() => '?').join(',');
-  const rooms = db.prepare(`SELECT * FROM rooms WHERE id IN (${ph})`).all(...roomIds).map((r) => ({ ...r, config: JSON.parse(r.config_json) }));
+  D.evs = db.prepare(`SELECT * FROM events WHERE room_id IN (${ph}) ORDER BY id`).all(...roomIds);
+  return buildExportData(D);
+}
+
+function buildExportData(D) {
+  const rooms = D.rooms; const parts = D.allParts || D.parts; const decs = D.decs; const movs = D.movs; const obs = D.obs; const rnds = D.rounds; const ans = D.answers; const evs = D.evs || [];
   const roomById = new Map(rooms.map((r) => [r.id, r]));
-  const parts = db.prepare(`SELECT * FROM participants WHERE room_id IN (${ph}) ORDER BY room_id, id`).all(...roomIds);
   const pById = new Map(parts.map((p) => [p.id, p]));
-  const decs = db.prepare(`SELECT * FROM decisions WHERE room_id IN (${ph}) ORDER BY room_id, participant_id, round`).all(...roomIds);
-  const movs = db.prepare(`SELECT * FROM movements WHERE room_id IN (${ph}) ORDER BY id`).all(...roomIds);
-  const obs = db.prepare(`SELECT * FROM obligations WHERE room_id IN (${ph}) ORDER BY participant_id, origin_round`).all(...roomIds);
-  const rnds = db.prepare(`SELECT * FROM rounds WHERE room_id IN (${ph}) ORDER BY room_id, round`).all(...roomIds);
-  const ans = db.prepare(`SELECT * FROM survey_answers WHERE room_id IN (${ph}) ORDER BY participant_id, id`).all(...roomIds);
-  const evs = db.prepare(`SELECT * FROM events WHERE room_id IN (${ph}) ORDER BY id`).all(...roomIds);
 
   // Deuda pendiente total al cierre de cada ronda, desde los movimientos
   const pendingAfter = (pid, round) => {
@@ -102,7 +101,7 @@ function buildExport(db, engine, roomIds) {
     return { sala: r.code, participante: p.pid, modalidad: p.treatment, saldo_inicial: r.config.initial_balance, ingresos: e(inflow), salidas: e(outflow), saldo_final: e(fin), diferencia_saldo: e(fin - (r.config.initial_balance * 100 + inflow - outflow)),
       recaudacion_movimientos: e(rev), recaudacion_decisiones: e(revDec), diferencia_recaudacion: e(rev - revDec) };
   });
-  const st = analyze(db, roomIds);
+  const st = analyzeData(D);
   const sumRows = (arr, conv) => arr.map(conv);
   const cards = rooms.map((r) => ({ ...protocolCard(r.config, r), asignacion: r.assignment_json ? JSON.parse(r.assignment_json) : null }));
   const files = [
@@ -132,4 +131,4 @@ function buildExport(db, engine, roomIds) {
   ];
   return makeZip(files);
 }
-module.exports = { buildExport, csv };
+module.exports = { buildExport, buildExportData, csv };

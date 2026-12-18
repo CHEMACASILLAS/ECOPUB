@@ -101,7 +101,7 @@ function createApp(opts = {}) {
         const rooms = ids.map((i) => engine.room(i)); const st = analyze(db, ids);
         return send(res, 200, buildReport(st, rooms.map((r) => protocolCard(r.config, r)), { projection: u.searchParams.get('proyeccion') === '1', noProtocol: u.searchParams.get('proyeccion') === '1', toolbar: toolbar(null, `rooms=${ids.join(',')}`), title: ids.length > 1 ? 'Informe combinado' : `Informe de la sala ${rooms[0].code}` }), TYPES['.html']); }
       if (m === 'GET' && p === '/api/t/export.zip') { const ids = roomIdsParam(u); if (!ids.length) throw new GameError('Indique salas'); ids.forEach((i) => engine.room(i));
-        const zip = buildExport(db, engine, ids); return send(res, 200, zip, 'application/zip', { 'Content-Disposition': `attachment; filename="sorprendente_${ids.join('-')}_${new Date().toISOString().slice(0, 10)}.zip"` }); }
+        const zip = Buffer.from(buildExport(db, engine, ids)); return send(res, 200, zip, 'application/zip', { 'Content-Disposition': `attachment; filename="sorprendente_${ids.join('-')}_${new Date().toISOString().slice(0, 10)}.zip"` }); }
       if (seg[0] === 'rooms' && seg[1]) {
         const id = Number(seg[1]); const act = seg[2];
         if (m === 'GET' && !act) return send(res, 200, roomDetail(id, req));

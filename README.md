@@ -8,6 +8,8 @@ Aplicación web multijugador para replicar en clase el experimento boliviano **�
 
 Guía de una página para el aula: [`docs/GUIA_DOCENTE.md`](docs/GUIA_DOCENTE.md).
 
+**Versión HTML sin servidor:** [`docs/index.html`](docs/index.html) es un archivo único que se abre en Chrome. El docente genera un código por estudiante, cada estudiante juega en su dispositivo y luego entrega sus resultados; el docente los importa y obtiene el mismo informe y el mismo ZIP. Para tener un enlace gratis, active GitHub Pages con la carpeta `/docs`. Instrucciones y diferencias (T3 individual, sin sincronización): [`docs/GUIA_HTML.md`](docs/GUIA_HTML.md). Se regenera con `npm run build:html` y se prueba con `npm run test:e2e-html`.
+
 ## Arranque local
 
 ```bash
@@ -59,6 +61,8 @@ src/texts.js    instrucciones, avisos y recordatorios (solo en el servidor)
 src/survey.js   cuestionario (códigos del apéndice A + E1–E3)
 src/stats.js    estadísticas; src/panel.js regresión de panel (EF persona y ronda, EE agrupados)
 src/report.js, src/charts.js   informe HTML y gráficos SVG
+src/solo.js     motor de la versión HTML (códigos, azar determinista, importación)
+html/           interfaz y script de construcción de docs/index.html
 src/export.js, src/zip.js      ZIP con CSV UTF-8 y diccionario de variables
 public/         portada y cliente del estudiante (sin textos de la amnistía)
 private/        panel docente (solo se sirve con sesión docente)

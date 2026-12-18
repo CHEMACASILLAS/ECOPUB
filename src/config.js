@@ -13,6 +13,8 @@ const T4_VERSIONS = {
 function defaultConfig() {
   return {
     profile: 'aula',
+    platform: 'servidor',       // 'servidor' (multijugador sincronizado) | 'html' (un archivo, cada dispositivo por separado)
+    t3_mode: 'grupo',           // 'grupo' (regla del estudio) | 'individual' (aproximación HTML) | 'excluir'
     protocol_id: PROTOCOL_ID,
     app_version: APP_VERSION,
     rounds: 25,
@@ -54,9 +56,13 @@ function normalizeConfig(input) {
   const src = input || {};
   const allowed = ['t4_version', 'properties', 'income', 'initial_balance', 'calibration_source',
     'calibration_note', 'likert_points', 'extra_questions', 'allow_skip_personal', 'auto_advance',
-    'incentives', 'incentives_note', 'ecu_per_bs'];
+    'incentives', 'incentives_note', 'ecu_per_bs', 'platform', 't3_mode'];
   for (const k of allowed) if (src[k] !== undefined) c[k] = src[k];
   // Parámetros del protocolo: no editables
+  if (!['servidor', 'html'].includes(c.platform)) throw bad('Plataforma no válida');
+  if (!['grupo', 'individual', 'excluir'].includes(c.t3_mode)) throw bad('Modo T3 no válido');
+  if (c.platform === 'servidor') c.t3_mode = 'grupo';
+  if (c.platform === 'html' && c.t3_mode === 'grupo') c.t3_mode = 'individual';
   if (!T4_VERSIONS[c.t4_version]) throw bad('Versión de descuentos T4 no válida');
   if (![6, 7].includes(Number(c.likert_points))) throw bad('La escala debe tener 6 o 7 puntos');
   c.likert_points = Number(c.likert_points);
@@ -109,7 +115,8 @@ const PHASES = { F1: { label: '1–12', from: 1, to: 12 }, F2: { label: '13–15
 function protocolCard(cfg, room) {
   const t4 = T4_VERSIONS[cfg.t4_version];
   const pct = (bp) => (bp / 100).toLocaleString('es-BO') + ' %';
-  return {
+  const html = cfg.platform === 'html';
+  const card = {
     titulo: 'Versión del protocolo',
     aplicacion: `Decisiones en Sorprendente v${cfg.app_version}`,
     protocolo: cfg.protocol_id,
@@ -146,6 +153,15 @@ function protocolCard(cfg, room) {
     ],
     configuracion: cfg,
   };
+  if (html) {
+    card.aplicacion += ' (versión HTML de un solo archivo)';
+    card.parametros_reproducidos = card.parametros_reproducidos.map(([a, b]) => a === 'T3'
+      ? ['T3', cfg.t3_mode === 'excluir' ? 'Excluida en esta sesión: la versión HTML no puede calcular la evasión del grupo en tiempo real.'
+        : `DESVÍO DEL ESTUDIO: como T2; desde la ronda ${cfg.t3_update_round} p = 1 − media del cumplimiento PROPIO (0–1) del participante en las cinco rondas anteriores (no la del grupo, que la versión HTML no puede conocer). Hasta 15 inclusive 5 %. El aviso lo dice así.`]
+      : [a, b]);
+    card.decisiones_de_implementacion.unshift(['Plataforma HTML', 'Archivo único que corre en el navegador de cada estudiante, sin servidor. Cada persona juega a su propio ritmo (no se espera al resto entre rondas); el docente genera un código por estudiante con la modalidad y el inmueble sorteados, y luego importa los resultados. Ingresos y sorteos de auditoría salen de un generador pseudoaleatorio determinista sembrado con el código, por lo que el docente recalcula y verifica toda la contabilidad a partir de las decisiones. Los textos del aviso están dentro del archivo: una persona que inspeccione el código fuente podría leerlos. Una ronda no jugada (resultados incompletos) se registra como «ausente».']);
+  }
+  return card;
 }
 
 module.exports = { defaultConfig, normalizeConfig, amnestyInfo, t4Discounts, T4_VERSIONS, phaseOf, PHASES, protocolCard, APP_VERSION, PROTOCOL_ID };

@@ -16,7 +16,9 @@ function instructions(cfg) {
       `El impuesto a la propiedad es el ${pct(cfg.tax_bp)} del valor declarado. Lo que no gastas en impuestos se acumula como ahorro.`,
       `En cada ronda la alcaldía puede revisar tu situación (auditoría). La probabilidad de auditoría vigente se muestra en cada ronda; ahora es del ${pct(cfg.base_audit_bp)}.`,
       `Si te auditan, se cobra el impuesto que dejaste de pagar en las últimas ${cfg.window} rondas y que siga pendiente, más una multa del ${pct(cfg.fine_bp)} de ese monto. Si no tienes deuda, no se cobra nada.`,
-      'La actividad tiene varias rondas. Responde a tu propio ritmo; la siguiente ronda se abre cuando todas las personas terminan la actual.',
+      cfg.platform === 'html'
+        ? 'La actividad tiene varias rondas y avanzas a tu propio ritmo. Usa siempre el mismo navegador y no borres sus datos hasta entregar tus resultados al final.'
+        : 'La actividad tiene varias rondas. Responde a tu propio ritmo; la siguiente ronda se abre cuando todas las personas terminan la actual.',
     ],
   };
 }
@@ -36,7 +38,9 @@ function announcement(cfg, treatment) {
   if (treatment === 'T3') return { title: head, paragraphs: [
     `Durante las próximas tres rondas (13, 14 y 15) podrás regularizar ${debts}, pagando únicamente el impuesto adeudado: se perdona el 100 % de las multas.`,
     `Hasta la ronda 15 inclusive la probabilidad de auditoría seguirá siendo del ${base}.`,
-    `Al terminar este período, la probabilidad de auditoría se actualizará según la evasión pasada de tu grupo: desde la ronda 16 será igual a 100 % menos el cumplimiento promedio del grupo en las ${w} rondas anteriores.`] };
+    cfg.t3_mode === 'individual'
+      ? `Al terminar este período, la probabilidad de auditoría se actualizará según tu propia evasión pasada: desde la ronda 16 será igual a 100 % menos tu cumplimiento promedio en las ${w} rondas anteriores.`
+      : `Al terminar este período, la probabilidad de auditoría se actualizará según la evasión pasada de tu grupo: desde la ronda 16 será igual a 100 % menos el cumplimiento promedio del grupo en las ${w} rondas anteriores.`] };
   if (treatment === 'T4') {
     const d = t4Discounts(cfg);
     return { title: head, paragraphs: [
@@ -51,7 +55,7 @@ function reminder(cfg, treatment, round, info) {
   const lines = [];
   if (treatment === 'T1') lines.push('Esta es la única ronda en la que puedes regularizar deudas sin multa.');
   else lines.push(info.remaining === 1 ? 'Esta es la última de las tres rondas en que puedes regularizar deudas sin multa.' : `Puedes regularizar deudas sin multa en esta ronda; quedan ${info.remaining} oportunidades contando esta.`);
-  if (treatment === 'T3') lines.push(`Recuerda: al terminar este período (desde la ronda 16) la probabilidad de auditoría se actualizará según la evasión pasada de tu grupo. Hasta la ronda 15 se mantiene el ${pct(cfg.base_audit_bp)}.`);
+  if (treatment === 'T3') lines.push(`Recuerda: al terminar este período (desde la ronda 16) la probabilidad de auditoría se actualizará según ${cfg.t3_mode === 'individual' ? 'tu propia evasión pasada' : 'la evasión pasada de tu grupo'}. Hasta la ronda 15 se mantiene el ${pct(cfg.base_audit_bp)}.`);
   if (treatment === 'T4') {
     const d = t4Discounts(cfg);
     lines.push(`Descuento por pronto pago en esta ronda: ${pct(info.discount_bp)} del impuesto adeudado (calendario: ronda 13 ${pct(d[13])}, ronda 14 ${pct(d[14])}, ronda 15 ${pct(d[15])}).`);
