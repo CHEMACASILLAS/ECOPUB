@@ -1,0 +1,18 @@
+{
+  "name": "decisiones-sorprendente",
+  "version": "1.0.0",
+  "description": "Réplica de aula del experimento «When do tax amnesties work?» (Bolivia): juego multijugador con panel docente.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "test:e2e": "node --no-warnings test/e2e.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

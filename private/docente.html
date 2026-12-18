@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel docente · Decisiones en Sorprendente</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+.grid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start} @media(max-width:860px){.grid{grid-template-columns:1fr}}
+.rooms li{list-style:none;padding:8px;border-radius:8px;border:1px solid transparent;cursor:pointer;display:flex;gap:8px;align-items:center} .rooms li:hover{border-color:var(--line)} .rooms li.sel{background:var(--acc2)} .rooms ul{padding:0;margin:0}
+.qr svg{width:180px;height:180px;background:#fff;padding:6px;border-radius:8px}
+.stat{display:inline-block;margin:4px 14px 4px 0} .stat b{font-size:22px;display:block}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#bbb} .dot.on{background:#1d7a3a}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:8px 12px} legend{font-weight:600;padding:0 6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#proj{position:fixed;inset:0;background:#fff;color:#111;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px} #proj svg{width:min(60vh,80vw);height:auto} #proj .big{font-size:64px}
+.lbl-inline{display:flex;gap:8px;align-items:center;font-weight:400;margin:6px 0} .lbl-inline input{width:auto}
+</style>
+</head>
+<body class="wide">
+<header class="top"><h1>Panel docente · Decisiones en Sorprendente</h1><div class="row"><a class="muted" href="/" target="_blank">Portada</a><button class="sec small" id="logout">Salir</button></div></header>
+<main class="wide">
+  <div class="grid">
+    <aside>
+      <div class="card"><h2>Salas</h2><button id="new" style="width:100%">Nueva sala</button>
+        <div class="rooms" id="rooms"></div>
+        <button class="sec small" id="combo" style="margin-top:8px">Informe combinado de las marcadas</button>
+        <p class="muted">Las salas de simulación y prueba se guardan aparte de las clases.</p></div>
+    </aside>
+    <section id="main"><div class="card"><p>Cree una sala o seleccione una existente.</p></div></section>
+  </div>
+</main>
+<div id="proj" role="dialog" aria-label="Proyección del acceso"><p style="font-size:28px;margin:0">Decisiones en Sorprendente</p><div id="projqr"></div><p class="big" id="projcode"></p><p id="projlink" style="font-size:22px"></p><button id="projclose">Cerrar</button></div>
+<script src="/docente/static/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Despliegue en Render con disco persistente (plan con discos). Defina TEACHER_PASSWORD en el panel.
+services:
+  - type: web
+    name: decisiones-sorprendente
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: TEACHER_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: datos
+      mountPath: /data
+      sizeGB: 1

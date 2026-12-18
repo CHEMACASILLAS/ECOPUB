@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso docente</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><h1>Acceso docente</h1><a href="/" class="muted">Inicio</a></header>
+<main>
+  <form class="card" id="f">
+    <h2>Ingresar</h2>
+    <label for="pw">Contraseña del docente</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <p id="err" class="error" role="alert"></p>
+    <button type="submit">Entrar</button>
+    <p class="muted">Este acceso es solo para docentes. Si eres estudiante, vuelve al <a href="/estudiante">acceso de estudiantes</a>.</p>
+  </form>
+</main>
+<script>
+document.getElementById('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await fetch('/api/teacher/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: document.getElementById('pw').value }) });
+  if (r.ok) location.reload(); else document.getElementById('err').textContent = (await r.json()).error || 'Error';
+});
+</script>
+</body>
+</html>
